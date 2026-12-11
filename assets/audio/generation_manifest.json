@@ -1,0 +1,221 @@
+[
+  {
+    "key": "sfx_slash",
+    "rel_path": "sfx/sfx_slash.mp3",
+    "duration": 1.2,
+    "is_music": false,
+    "prompt_id": "88cb0078-f2be-4a86-90c1-6383ddd57843",
+    "saved": true,
+    "prompt": "TrackType: SFX, sharp steel broadsword swing whooshing through the air and slicing into enemy armor with a crisp metallic ring, high transient, fast decay, clean game combat sound effect."
+  },
+  {
+    "key": "foley_step_1",
+    "rel_path": "foley/foley_step_1.mp3",
+    "duration": 1.0,
+    "is_music": false,
+    "prompt_id": "2b09e370-bc2d-4a8f-a77a-6dc3f339b25f",
+    "saved": true,
+    "prompt": "TrackType: SFX, Clean close-mic foley of human footsteps walking gently in soft suede boots on dusty stone flagstones. Natural heel-to-toe stepping sound with subtle dry dust texture underfoot, captured in a dry studio room with fast decay and zero echo. [Sliced foley_step_1 from 3.2s continuous natural walk]",
+    "bytes": 7964
+  },
+  {
+    "key": "foley_step_2",
+    "rel_path": "foley/foley_step_2.mp3",
+    "duration": 1.0,
+    "is_music": false,
+    "prompt_id": "5bb05b66-9375-43f1-b9c5-a4aebea16b24",
+    "saved": true,
+    "prompt": "TrackType: SFX, Clean close-mic foley of human footsteps walking gently in soft suede boots on dusty stone flagstones. Natural heel-to-toe stepping sound with subtle dry dust texture underfoot, captured in a dry studio room with fast decay and zero echo. [Sliced foley_step_2 from 3.2s continuous natural walk]",
+    "bytes": 7782
+  },
+  {
+    "key": "foley_bump",
+    "rel_path": "foley/foley_bump.mp3",
+    "duration": 1.0,
+    "is_music": false,
+    "prompt_id": "800ec509-5d40-45e6-8fd1-78434da6bf4f",
+    "saved": true,
+    "prompt": "TrackType: SFX, single blunt heavy wooden shield and shoulder thud bumping into a solid rough stone dungeon wall, low-mid stone thump, close-mic foley, fast decay.",
+    "bytes": 19907
+  },
+  {
+    "key": "foley_door",
+    "rel_path": "foley/foley_door.mp3",
+    "duration": 1.5,
+    "is_music": false,
+    "prompt_id": "0274e60a-53f0-47a6-a904-e450af6cccd7",
+    "saved": true,
+    "prompt": "TrackType: SFX, heavy medieval oak wooden dungeon door with rusted iron hinges unlatching and creaking open, iron latch clunk followed by deep wood creak, close-mic foley, clean decay.",
+    "bytes": 31510
+  },
+  {
+    "key": "foley_chest",
+    "rel_path": "foley/foley_chest.mp3",
+    "duration": 1.6,
+    "is_music": false,
+    "prompt_id": "afc43816-523b-4d74-bfd4-5afc94b6175b",
+    "saved": true,
+    "prompt": "TrackType: SFX, antique iron-bound wooden treasure chest latch clicking open and heavy wooden lid lifting, followed by a crisp clink of gold coins inside, close-mic fantasy foley, clean decay.",
+    "bytes": 37059
+  },
+  {
+    "key": "foley_trap",
+    "rel_path": "foley/foley_trap.mp3",
+    "duration": 1.4,
+    "is_music": false,
+    "prompt_id": "d9b67e90-76c8-463a-8def-76892cd07447",
+    "saved": true,
+    "prompt": "TrackType: SFX, stone floor pressure plate clicking down followed immediately by violent metallic spring mechanism snapping and sharp iron spikes shooting out, high transient, fast decay.",
+    "bytes": 48383
+  },
+  {
+    "key": "foley_stairs",
+    "rel_path": "foley/foley_stairs.mp3",
+    "duration": 1.5,
+    "is_music": false,
+    "prompt_id": "4f8bf0a0-530b-4629-abe4-170e225e9cca",
+    "saved": true,
+    "prompt": "TrackType: SFX, three quick heavy boot footsteps walking down echoing carved stone dungeon stairs with subtle leather and armor clink, underground stone stairwell foley.",
+    "bytes": 26281
+  },
+  {
+    "key": "foley_fountain",
+    "rel_path": "foley/foley_fountain.mp3",
+    "duration": 1.8,
+    "is_music": false,
+    "prompt_id": "b7028e05-8328-424f-b43c-58d028e7839e",
+    "saved": true,
+    "prompt": "TrackType: SFX, clear sacred spring water splashing gently in a carved stone basin with refreshing water droplets, close-mic natural water foley in a quiet stone room, smooth decay.",
+    "bytes": 58115
+  },
+  {
+    "key": "foley_coin",
+    "rel_path": "foley/foley_coin.mp3",
+    "duration": 1.1,
+    "is_music": false,
+    "prompt_id": "bbf866b8-1fab-4d22-8704-8b424657151e",
+    "saved": true,
+    "prompt": "TrackType: SFX, small leather pouch of medieval gold coins clinking crisply on a wooden tavern counter, close-mic foley in a quiet room, sharp metallic coin transient, fast decay.",
+    "bytes": 27333
+  },
+  {
+    "key": "sfx_click",
+    "rel_path": "sfx/sfx_click.mp3",
+    "duration": 1.0,
+    "is_music": false,
+    "prompt_id": "789094b5-fe15-4105-b2f9-8a75ddb23136",
+    "saved": true,
+    "prompt": "TrackType: SFX, single short crisp tactile medieval UI button click, soft wooden-and-ivory token tap in a dead room, ultra-short transient, instant decay, followed by silence.",
+    "bytes": 15688
+  },
+  {
+    "key": "sfx_crit",
+    "rel_path": "sfx/sfx_crit.mp3",
+    "duration": 1.4,
+    "is_music": false,
+    "prompt_id": "00e8bc78-b7cb-4176-86fa-afd340f66f85",
+    "saved": true,
+    "prompt": "TrackType: SFX, devastating heavy two-handed greatsword critical strike impact on plate armor, explosive metallic steel clang layered with deep low-end impact thud and bright blade ring, high transient, fast decay.",
+    "bytes": 27517
+  },
+  {
+    "key": "sfx_hit",
+    "rel_path": "sfx/sfx_hit.mp3",
+    "duration": 1.0,
+    "is_music": false,
+    "prompt_id": "b5d3c42f-14aa-4eac-951d-1aed8aee3c7d",
+    "saved": true,
+    "prompt": "TrackType: SFX, single heavy blunt monster strike hitting an iron shield and plate armor, weighty low-mid impact crunch with brief metal rattle, close-mic game combat SFX, fast decay.",
+    "bytes": 25088
+  },
+  {
+    "key": "sfx_fire",
+    "rel_path": "sfx/sfx_fire.mp3",
+    "duration": 1.6,
+    "is_music": false,
+    "prompt_id": "7463d7e3-eebd-42e1-b2b2-15a993f2417e",
+    "saved": true,
+    "prompt": "TrackType: SFX, powerful arcane fireball spell ignition and blast, sudden mystical flame whoosh erupting into a fiery roar and crackling embers, punchy transient, clean decay.",
+    "bytes": 53016
+  },
+  {
+    "key": "sfx_heal",
+    "rel_path": "sfx/sfx_heal.mp3",
+    "duration": 1.8,
+    "is_music": false,
+    "prompt_id": "72d28419-5753-49f7-ae87-984eec7a0d30",
+    "saved": true,
+    "prompt": "TrackType: SFX, warm divine healing magic chime, shimmering angelic harp glissando layered with pure crystal bell harmonics and gentle radiant shimmer, clean fantasy RPG sound effect.",
+    "bytes": 55836
+  },
+  {
+    "key": "sfx_secret",
+    "rel_path": "sfx/sfx_secret.mp3",
+    "duration": 2.0,
+    "is_music": false,
+    "prompt_id": "ceff8115-f9d6-4132-803b-9be453cb69e1",
+    "saved": true,
+    "prompt": "TrackType: SFX, ancient stone rune seal unlocking, deep sliding stone mechanism rumble combined with a mysterious ascending crystal chime resonance, dark fantasy discovery stinger.",
+    "bytes": 67901
+  },
+  {
+    "key": "sfx_levelup",
+    "rel_path": "sfx/sfx_levelup.mp3",
+    "duration": 2.5,
+    "is_music": false,
+    "prompt_id": "4b4d9595-77fc-4fc9-888b-80174c846b51",
+    "saved": true,
+    "prompt": "TrackType: SFX, heroic fantasy RPG level-up stinger, bright brass horn call with shimmering harp arpeggio and resonant tubular bell chord, triumphant and crisp, clean decay.",
+    "bytes": 85220
+  },
+  {
+    "key": "sfx_victory",
+    "rel_path": "sfx/sfx_victory.mp3",
+    "duration": 3.2,
+    "is_music": false,
+    "prompt_id": "4de3d863-79c2-4101-b2c9-15cc8d33c5cb",
+    "saved": true,
+    "prompt": "TrackType: SFX, triumphant medieval fantasy battle victory fanfare stinger, noble brass trumpets, crisp snare drum roll, and warm strings resolving on a heroic major chord, clean game stinger.",
+    "bytes": 111861
+  },
+  {
+    "key": "bgm_town",
+    "rel_path": "music/bgm_town.mp3",
+    "duration": 38.0,
+    "is_music": true,
+    "prompt_id": "350e7478-7031-472c-b7e0-d05e351f567e",
+    "saved": true,
+    "prompt": "TrackType: Music, medieval fantasy fortress town and candlelit adventurer tavern instrumental theme, 96 BPM. Warm finger-picked acoustic lute and celtic harp melody, gentle wooden recorder flute counter-melody, soft bowed cello harmony, and light frame drum pulse. Peaceful sanctuary, nostalgic, warm hearth mood before descending into a labyrinth, clean acoustic chamber recording, seamless loop.",
+    "bytes": 1201417
+  },
+  {
+    "key": "bgm_dungeon",
+    "rel_path": "music/bgm_dungeon.mp3",
+    "duration": 40.0,
+    "is_music": true,
+    "prompt_id": "4d9788d2-3029-4d87-946f-875384137c4d",
+    "saved": true,
+    "prompt": "TrackType: Music, dark fantasy dungeon crawler underground labyrinth exploration ambient instrumental, 74 BPM. Haunting harpsichord and muted pizzicato strings over deep resonant bowed contrabass drones, distant cavernous catacomb stone echo, eerie celesta notes, and slow ritualistic frame drum pulse. Tense, mysterious, ancient cursed crypt atmosphere, spacious dark fantasy game soundtrack mix, seamless loop.",
+    "bytes": 1191938
+  },
+  {
+    "key": "bgm_battle",
+    "rel_path": "music/bgm_battle.mp3",
+    "duration": 36.0,
+    "is_music": true,
+    "prompt_id": "6958c221-5857-4769-be45-ea5a7fa110bf",
+    "saved": true,
+    "prompt": "TrackType: Music, urgent dark fantasy RPG turn-based dungeon combat instrumental theme, 138 BPM. Driving orchestral staccato strings, aggressive war drums and timpani rhythm, heroic brass horn stabs, and rapid harpsichord arpeggios. Tense, energetic sword-and-sorcery monster skirmish mood, punchy dynamic game soundtrack master, seamless loop.",
+    "bytes": 1206248
+  },
+  {
+    "key": "bgm_boss",
+    "rel_path": "music/bgm_boss.mp3",
+    "duration": 40.0,
+    "is_music": true,
+    "prompt_id": "c99f58b1-f0cf-4141-8753-ff8fd62c8aaf",
+    "saved": true,
+    "prompt": "TrackType: Music, epic gothic dark fantasy boss battle orchestral instrumental, 146 BPM. Massive cathedral pipe organ chords, thunderous war timpani and relentless percussion, dramatic low brass fanfares, and frantic minor-key string ostinatos. Overwhelming, ominous confrontation against an ancient abyssal dragon lord, cinematic dark orchestral game score, seamless loop.",
+    "bytes": 1370411
+  }
+]

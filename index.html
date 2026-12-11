@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dungeon of Sword &amp; Magic RPG — ปราการดาบและมนตรา</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1220' stroke='%23e6c167' stroke-width='3'/%3E%3Cpolygon points='32,10 46,30 32,54 18,30' fill='%234ea8de' stroke='%23f5d782' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1.1.11">
+</head>
+<body>
+  <!-- ==================================================================== -->
+  <!-- CINEMATIC START TITLE SCREEN OVERLAY (SPLASH ART FIRST -> MENU)      -->
+  <!-- ==================================================================== -->
+  <div id="title-screen" class="active splash-mode" role="region" aria-label="Title Screen">
+    <div class="title-bg-art" style="background-image: url('assets/title_bg.png');"></div>
+    <div class="title-godrays"></div>
+    <div class="title-vignette"></div>
+    <canvas id="title-fx-canvas"></canvas>
+
+    <div class="title-center-stage">
+      <!-- Sacred Emblem of Sword & Magic -->
+      <div class="title-emblem-block">
+        <div class="title-crest-wrap" aria-hidden="true">
+          <svg class="title-crest-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff3c4"/>
+                <stop offset="38%" stop-color="#e6c167"/>
+                <stop offset="75%" stop-color="#9e7322"/>
+                <stop offset="100%" stop-color="#f5d782"/>
+              </linearGradient>
+              <linearGradient id="crestBlade" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="55%" stop-color="#bfd4ea"/>
+                <stop offset="100%" stop-color="#5d738f"/>
+              </linearGradient>
+              <radialGradient id="crestCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#9be7ff"/>
+                <stop offset="45%" stop-color="#4ea8de"/>
+                <stop offset="100%" stop-color="#1b2a4a"/>
+              </radialGradient>
+              <filter id="crestGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <g class="crest-ring-outer" opacity="0.86">
+              <circle cx="110" cy="110" r="98" fill="none" stroke="url(#crestGold)" stroke-width="1.6" stroke-dasharray="8 5 2 5"/>
+              <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(230,193,103,0.42)" stroke-width="1"/>
+              <polygon points="110,8 115,20 105,20" fill="url(#crestGold)"/>
+              <polygon points="110,212 115,200 105,200" fill="url(#crestGold)"/>
+              <polygon points="8,110 20,105 20,115" fill="url(#crestGold)"/>
+              <polygon points="212,110 200,105 200,115" fill="url(#crestGold)"/>
+            </g>
+            <g class="crest-ring-inner" opacity="0.55">
+              <rect x="48" y="48" width="124" height="124" fill="none" stroke="url(#crestGold)" stroke-width="1.1"/>
+              <rect x="48" y="48" width="124" height="124" fill="none" stroke="#5dade2" stroke-width="1" transform="rotate(45 110 110)"/>
+            </g>
+            <g transform="rotate(-36 110 112)" filter="url(#crestGlow)">
+              <rect x="107" y="24" width="6" height="172" rx="3" fill="url(#crestGold)"/>
+              <circle cx="110" cy="26" r="13" fill="none" stroke="url(#crestGold)" stroke-width="3"/>
+              <polygon points="110,14 117,26 110,38 103,26" fill="#74c7ff"/>
+            </g>
+            <g transform="rotate(36 110 112)" filter="url(#crestGlow)">
+              <polygon points="110,14 116,34 114,152 106,152 104,34" fill="url(#crestBlade)" stroke="#202a3b" stroke-width="1"/>
+              <line x1="110" y1="24" x2="110" y2="148" stroke="#ffffff" stroke-width="1.2" opacity="0.8"/>
+              <path d="M86,152 Q110,144 134,152 L130,160 Q110,154 90,160 Z" fill="url(#crestGold)"/>
+              <rect x="106.5" y="158" width="7" height="26" rx="2" fill="#4a3316" stroke="url(#crestGold)" stroke-width="1.2"/>
+              <circle cx="110" cy="189" r="6.5" fill="url(#crestGold)"/>
+            </g>
+            <path d="M110,50 L154,68 L148,124 Q142,160 110,178 Q78,160 72,124 L66,68 Z" fill="#0d1220" stroke="url(#crestGold)" stroke-width="3.2" filter="url(#crestGlow)"/>
+            <path d="M110,58 L145,73 L140,121 Q135,151 110,167 Q85,151 80,121 L75,73 Z" fill="none" stroke="rgba(230,193,103,0.45)" stroke-width="1.2"/>
+            <path d="M91,88 L98,74 L110,84 L122,74 L129,88 Z" fill="url(#crestGold)"/>
+            <polygon points="110,95 126,115 110,145 94,115" fill="url(#crestCore)" stroke="url(#crestGold)" stroke-width="2"/>
+            <polygon points="110,102 119,115 110,136 101,115" fill="#c8f4ff" opacity="0.65"/>
+          </svg>
+        </div>
+        <h1 class="title-main-heading title-font">DUNGEON OF SWORD &amp; MAGIC</h1>
+        <div class="title-sub-banner">
+          <span class="ornament-line"></span>
+          <span class="title-thai-sub">ปราการดาบและมนตรา • v1.1</span>
+          <span class="ornament-line"></span>
+        </div>
+      </div>
+
+      <!-- Splash Mode Prompt (Click / Press Any Key to Reveal Menu) -->
+      <button type="button" id="title-press-prompt" class="title-press-prompt">
+        <span class="tpp-flare">✦</span>
+        <span class="tpp-main">คลิกหน้าจอ หรือกดปุ่มใดก็ได้เพื่อเข้าสู่เมนูหลัก</span>
+        <span class="tpp-sub title-font">CLICK ANYWHERE OR PRESS ANY KEY TO START</span>
+      </button>
+
+      <!-- Main Adventure Menu (Revealed after Splash Click) -->
+      <div id="title-menu-wrap" class="title-menu-wrap">
+        <div class="title-menu-card">
+          <button class="title-menu-btn continue-btn" id="btn-title-continue">
+            <div class="tm-head-row">
+              <span class="tm-icon" data-svg-icon="sword"></span>
+              <div class="tm-titles">
+                <span class="tm-en title-font">CONTINUE</span>
+                <span class="tm-th" id="title-continue-sub">เล่นต่อจากเซฟล่าสุด</span>
+              </div>
+              <span class="tm-arrow">▶</span>
+            </div>
+            <div class="tm-save-preview" id="title-continue-preview" style="display:none;"></div>
+          </button>
+
+          <button class="title-menu-btn new-btn" id="btn-title-new">
+            <div class="tm-head-row">
+              <span class="tm-icon" data-svg-icon="flame"></span>
+              <div class="tm-titles">
+                <span class="tm-en title-font">NEW GAME <span class="tm-ironman-pill" id="title-new-ironman-pill" style="display:none;">IRONMAN</span></span>
+                <span class="tm-th" id="title-new-sub">เริ่มการผจญภัยครั้งใหม่</span>
+              </div>
+              <span class="tm-arrow">✦</span>
+            </div>
+          </button>
+
+          <!-- Ironman Mode Selector Strip -->
+          <div class="title-ironman-strip" id="title-ironman-strip">
+            <label class="ironman-switch-label" for="chk-title-ironman">
+              <input type="checkbox" id="chk-title-ironman">
+              <span class="ironman-slider"></span>
+              <span class="ironman-txt">
+                <strong>โหมดผู้กล้าเหล็กกล้า (Ironman Mode)</strong>
+                <small>เซฟอัตโนมัติช่องเดียว ห้ามเซฟแยก หากปาร์ตี้พ่ายแพ้ยกทีม บันทึกสายเลือดจะสิ้นสุดทันที!</small>
+              </span>
+            </label>
+          </div>
+
+          <button class="title-menu-btn load-btn" id="btn-title-load">
+            <div class="tm-head-row">
+              <span class="tm-icon" data-svg-icon="load"></span>
+              <div class="tm-titles">
+                <span class="tm-en title-font">LOAD GAME <span class="tm-slot-pill" id="title-load-badge">Auto + 3 Slots</span></span>
+                <span class="tm-th">เลือกโหลดข้อมูลเซฟ</span>
+              </div>
+              <span class="tm-arrow">▾</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Bottom Utility Controls -->
+        <div class="title-util-bar">
+          <button class="btn title-util-btn" id="btn-title-sound">เสียง: เปิด</button>
+          <button class="btn btn-gold title-util-btn" id="btn-title-help">คู่มือเล่น</button>
+          <button class="btn title-util-btn" id="btn-title-art-view" title="ซ่อนกรอบเมนูเพื่อชมภาพปกเต็มจอ">ชมภาพปก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- FULL-SCREEN CINEMATIC ENDING & CREDITS OVERLAY                       -->
+  <!-- ==================================================================== -->
+  <div id="ending-screen" role="region" aria-label="Ending Screen">
+    <div class="ending-bg-art" style="background-image: url('assets/ending_bg.png');"></div>
+    <div class="ending-vignette"></div>
+    <div class="ending-stage" id="ending-stage-body"></div>
+  </div>
+
+  <!-- Top Navigation & Status Bar (Removed redundant castle pill) -->
+  <header id="top-bar">
+    <div class="brand-box">
+      <span class="brand-crest-icon" data-svg-icon="sword"></span>
+      <span class="brand-title title-font">DUNGEON OF SWORD &amp; MAGIC RPG</span>
+    </div>
+    <div class="status-strip">
+      <div class="buff-strip" id="buff-strip"></div>
+      <div class="gold-badge" id="gold-display">250 G</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-gold" id="btn-save" title="บันทึกเกมลงช่อง Manual Save 1–3"><span data-svg-icon="save"></span><span>เซฟ</span></button>
+      <button class="btn" id="btn-load" title="โหลดเซฟจาก Auto-Save หรือ Manual Save 1–3"><span data-svg-icon="load"></span><span>โหลด</span></button>
+      <button class="btn btn-arcane" id="btn-options" title="ตัวเลือกและเมนูระบบ (สารานุกรม / เสียง / คู่มือ / หน้าหลัก)"><span data-svg-icon="gear"></span><span>Option</span></button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Classic Dungeon Crawler Layout -->
+  <main id="app-grid">
+    <!-- Left Column: 6-Character Party Formation -->
+    <section class="panel" aria-label="Party Roster">
+      <div class="panel-header">
+        <span class="ph-title-inline"><span data-svg-icon="shield"></span><span>ปาร์ตี้ผู้กล้า (6 ช่อง)</span></span>
+        <button class="btn" id="btn-formation" style="padding:3px 9px;font-size:0.78rem;">⇄ จัดแถว / กิลด์</button>
+      </div>
+      <div id="party-list"></div>
+    </section>
+
+    <!-- Center Column: First-Person 3D Maze Viewport + Overlays + Command Deck -->
+    <section class="panel" id="center-panel">
+      <div id="viewport-container">
+        <canvas id="dungeon-canvas"></canvas>
+
+        <!-- Dungeon Coordinates & Compass HUD -->
+        <div id="dungeon-hud" style="display:none;">
+          <div class="hud-pill" id="hud-coords">B1F • (1, 1) • ตะวันออก (E)</div>
+          <div class="hud-pill" id="hud-tile-hint" style="display:none;"></div>
+        </div>
+
+        <!-- Town Citadel Hub Overlay -->
+        <div id="town-overlay" class="stage-overlay active" style="background-image: url('assets/town_bg.png');">
+          <div class="town-content">
+            <div class="town-banner">
+              <h2 class="title-font"><span data-svg-icon="crown"></span> ปราการอัลเดนการ์ด</h2>
+              <p id="town-subtitle-desc">เตรียมทัพผู้กล้าและเสบียงก่อนลงสำรวจเขาวงกต B1F – B5F</p>
+            </div>
+            <div class="town-grid town-grid-7">
+              <button class="town-btn primary-dungeon span-4" data-town-action="dungeon">
+                <div class="t-title"><span data-svg-icon="dungeon"></span> ทางเข้าดันเจี้ยน</div>
+                <div class="t-desc" id="town-dungeon-desc">เดินทางสู่ชั้น B1F – B5F</div>
+              </button>
+              <button class="town-btn council-btn span-4" data-town-action="council" id="town-council-btn">
+                <div class="t-title"><span data-svg-icon="council"></span> หอบัญชาการ <span id="council-badge-slot"></span></div>
+                <div class="t-desc">รายงานศึก &amp; รับเสบียง</div>
+              </button>
+              <button class="town-btn quest-btn span-4" data-town-action="quests" id="town-quest-btn">
+                <div class="t-title"><span data-svg-icon="scroll"></span> กระดานภารกิจ <span id="town-quest-badge-slot"></span></div>
+                <div class="t-desc">เควสต์ขยายกระเป๋า &amp; ความสำเร็จ</div>
+              </button>
+              <button class="town-btn span-4" data-town-action="inn">
+                <div class="t-title"><span data-svg-icon="inn"></span> โรงแรมรุ่งอรุณ</div>
+                <div class="t-desc">พักฟื้น &amp; อัปเลเวล (+SP)</div>
+              </button>
+              <button class="town-btn span-4" data-town-action="tavern">
+                <div class="t-title"><span data-svg-icon="tavern"></span> โรงเตี๊ยมดาบไขว้</div>
+                <div class="t-desc">จัดแถว &amp; สร้างผู้กล้า</div>
+              </button>
+              <button class="town-btn span-4" data-town-action="temple">
+                <div class="t-title"><span data-svg-icon="temple"></span> วิหารแสงดารา</div>
+                <div class="t-desc">ชุบชีวิต &amp; ชำระคำสาป</div>
+              </button>
+              <button class="town-btn span-4" data-town-action="shop">
+                <div class="t-title"><span data-svg-icon="shop"></span> คลังศาสตราวาลดอร์</div>
+                <div class="t-desc">ซื้อขายแรร์ &amp; ส่องไอเทม</div>
+              </button>
+              <button class="town-btn forge-btn span-4" data-town-action="forge" id="town-forge-btn">
+                <div class="t-title"><span data-svg-icon="forge"></span> โรงหลอมอสูร <span id="town-forge-badge-slot"></span></div>
+                <div class="t-desc">หลอมศาสตราจากชิ้นส่วนอสูร</div>
+              </button>
+              <button class="town-btn span-4" data-town-action="camp">
+                <div class="t-title"><span data-svg-icon="bag"></span> กระเป๋าสัมภาระ</div>
+                <div class="t-desc">อุปกรณ์ ชุดเซ็ต &amp; ยาฟื้นฟู</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combat Monster Groups Overlay -->
+        <div id="combat-overlay" class="stage-overlay">
+          <div class="monster-stage" id="monster-stage"></div>
+        </div>
+
+        <!-- Treasure Chest Trap Disarm Overlay -->
+        <div id="chest-overlay" class="stage-overlay"></div>
+
+        <!-- Center-Screen Dungeon Event Notification Banner -->
+        <div id="dungeon-event-banner" aria-live="polite"></div>
+
+        <!-- Foreground Combat VFX Canvas -->
+        <canvas id="vfx-canvas"></canvas>
+      </div>
+
+      <!-- Context-Aware Command Deck -->
+      <div id="command-deck"></div>
+    </section>
+
+    <!-- Right Column: Auto-Map & Color-Coded Adventure Log -->
+    <section class="panel" aria-label="Automap and Log">
+      <div class="panel-header">
+        <span class="ph-title-inline"><span data-svg-icon="compass"></span><span>แผนที่อัตโนมัติ</span></span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn map-zoom-btn" id="btn-map-zoom" title="สลับมุมมองแผนที่ เต็มชั้น / เรดาร์ซูม [M]">ซูม [M]</button>
+          <span id="map-floor-tag">B1F</span>
+        </div>
+      </div>
+      <div id="minimap-wrap">
+        <canvas id="minimap-canvas" width="236" height="236"></canvas>
+        <div class="map-legend">
+          <span><i class="leg-dot leg-stair"></i>บันได</span>
+          <span><i class="leg-dot leg-door"></i>ประตู</span>
+          <span><i class="leg-dot leg-sec"></i>ทางลับ</span>
+          <span><i class="leg-dot leg-npc"></i>NPC/น้ำพุ</span>
+          <span><i class="leg-dot leg-puz"></i>กลไก/สวิตช์</span>
+          <span><i class="leg-dot leg-quest"></i>เควสต์</span>
+          <span><i class="leg-dot leg-echo"></i>ดวงจิต</span>
+          <span><i class="leg-dot leg-boss"></i>บอส</span>
+        </div>
+      </div>
+      <div class="panel-header">
+        <span class="ph-title-inline"><span data-svg-icon="scroll"></span><span>บันทึกการผจญภัย (Log)</span></span>
+      </div>
+      <div id="message-log"></div>
+    </section>
+  </main>
+
+  <!-- Universal Modal Dialog -->
+  <div id="modal-backdrop">
+    <div class="modal-window" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="title-font" id="modal-title">หน้าต่างข้อมูล</h3>
+        <button class="btn" id="modal-close-btn" style="padding:3px 10px;">✕ ปิด [ESC]</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Portrait Target Picker Popup (for Items & Spells) -->
+  <div id="ally-picker-backdrop">
+    <div class="ally-picker-window" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="title-font" id="ally-picker-title">เลือกเป้าหมายในปาร์ตี้</h3>
+        <button class="btn" id="ally-picker-close-btn" style="padding:3px 10px;">✕ ยกเลิก</button>
+      </div>
+      <div class="ally-picker-body" id="ally-picker-body"></div>
+    </div>
+  </div>
+
+  <!-- Core Game Scripts -->
+  <script src="js/audio.js?v=1.1.0"></script>
+  <script src="js/data.js?v=1.1.5"></script>
+  <script src="js/renderer.js?v=1.1.8"></script>
+  <script src="js/engine.js?v=1.1.10"></script>
+  <script src="js/ui.js?v=1.1.17"></script>
+</body>
+</html>
