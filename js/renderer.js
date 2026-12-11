@@ -1,8 +1,3 @@
-// ============================================================================
-// DUNGEON OF SWORD & MAGIC RPG - High-Detail 2.5D Raycasting, Lighting & Props
-// Ornate Animated Wall Candelabras, Gothic Alcoves, Banners, Chains & Auras
-// ============================================================================
-
 (function () {
   const TEX_SIZE = 256;
   const CANDLE_FRAMES = 8;
@@ -217,7 +212,6 @@
     prepareSpriteGrounding(key, img) {
       if (!img || !img.naturalWidth || !img.naturalHeight) return;
 
-      // 1. Auto-Footprint Analysis (scans real alpha pixels to eliminate floating gap)
       try {
         const scanSize = 160;
         const scanCanvas = document.createElement('canvas');
@@ -263,10 +257,9 @@
           }
         }
       } catch (_) {
-        // Fallback to pre-measured SPRITE_META if canvas readback is blocked (e.g. file:// CORS)
+
       }
 
-      // 2. Pre-bake Soft Silhouette Shadow Canvas (matches exact shape & perspective angle)
       try {
         const baseSize = 160;
         const pad = 16;
@@ -306,12 +299,12 @@
           padRatio: pad / baseSize
         };
       } catch (_) {
-        // Ignore if offscreen canvas creation fails
+
       }
     }
 
     triggerStepBob() {
-      // Disabled vertical camera shake to keep dungeon movement & idle view rock-steady
+
       this.bobImpulse = 0;
     }
 
@@ -987,23 +980,18 @@
       return n - Math.floor(n);
     }
 
-    // ==========================================================================
-    // HIGH-DETAIL FLOOR-SPECIFIC WALLS (Crypt Stone, Archive, Excavated Mine,
-    // Gothic Cathedral, Obsidian Fortress, Cosmic Abyss) - 256x256
-    // ==========================================================================
     buildStoneWall(baseR, baseG, baseB, accentType = 'crypt') {
       const c = this.createTexCanvas();
       const ctx = c.getContext('2d');
       const img = ctx.createImageData(TEX_SIZE, TEX_SIZE);
       const d = img.data;
-      const S = TEX_SIZE / 64; // 4.0
+      const S = TEX_SIZE / 64;
 
-      // ---- B3F: EXCAVATED ROCK-CUT MINE & DEEPFORGE CAVERN WALL ----
       if (accentType === 'mine') {
         for (let y = 0; y < TEX_SIZE; y++) {
           const dampAO = y > 52 * S ? (y - 52 * S) / (12 * S) : (y < 8 * S ? (8 * S - y) / (12 * S) * 0.65 : 0);
           for (let x = 0; x < TEX_SIZE; x++) {
-            // Layered jagged strata (angled geological rock bands)
+
             const wave1 = Math.sin(x * 0.045 + y * 0.015) * 14 + Math.cos(x * 0.11 - y * 0.03) * 6;
             const strataY = y + wave1;
             const bandIdx = Math.floor(strataY / 26);
@@ -1011,18 +999,15 @@
             const seam = bandFrac < 2.2 || bandFrac > 24.4;
             const bandTint = (this.hash(bandIdx, 11, 7) - 0.5) * 30;
 
-            // Rough fractured rock facets (chunky chiseled rock face)
             const cx = Math.floor((x + Math.sin(y * 0.08) * 7) / 22);
             const cy = Math.floor((y + Math.cos(x * 0.07) * 5) / 18);
             const facetTint = (this.hash(cx, cy, 19) - 0.5) * 26;
             const facetEdgeX = ((x + Math.round(Math.sin(y * 0.08) * 7)) % 22 + 22) % 22;
             const facetLight = facetEdgeX < 3 ? 18 : (facetEdgeX > 18 ? -18 : 0);
 
-            // Diagonal pickaxe chisel scars
             const chisel = Math.sin((x * 0.65 + y * 0.35) * 0.45 + this.hash(cx, cy, 29) * 6.28);
             const chiselMark = (chisel > 0.92 && this.hash(Math.floor(x / 3), Math.floor(y / 3), 31) > 0.55) ? -22 : 0;
 
-            // Fine basalt grit
             const grit = (this.hash(x, y, 13) - 0.5) * 20;
 
             let r = baseR + bandTint + facetTint + facetLight + chiselMark + grit;
@@ -1033,14 +1018,12 @@
               r *= 0.36; g *= 0.34; b *= 0.34;
             }
 
-            // Natural metallic copper/iron mineral flecks & subtle deep-fissure heat near floor
             if (this.hash(Math.floor(x / 3), Math.floor(y / 3), 43) > 0.962 && !seam) {
               r = Math.min(255, r + 72); g = Math.min(255, g + 48); b = Math.min(255, b + 18);
             } else if (seam && y > 180 && this.hash(Math.floor(x / 4), bandIdx, 47) > 0.72) {
               r = Math.min(255, r + 62); g = Math.min(255, g + 24); b += 4;
             }
 
-            // Rough rubble plinth at base
             if (y > 232) {
               const rubble = (this.hash(Math.floor(x / 5), Math.floor(y / 4), 51) - 0.5) * 26;
               r = r * 0.72 + rubble; g = g * 0.70 + rubble; b = b * 0.68 + rubble;
@@ -1062,7 +1045,6 @@
         return c;
       }
 
-      // ---- B1F, B2F, B4F, B5F, B6F: ARCHITECTURAL MASONRY / MONOLITH WALLS ----
       const rowStarts = accentType === 'crypt'
         ? [0, 12 * S, 26 * S, 42 * S, 56 * S, 64 * S]
         : (accentType === 'obsidian' || accentType === 'abyss'
@@ -1098,7 +1080,6 @@
           const mortarV = (!isCornice && !isPlinth) && (bx <= mThick || bx >= bw - mThick - 1);
           const mortar = mortarH || mortarV;
 
-          // Crisp 3D block beveling (extra deep for B1F Crypt stone blocks)
           const bevW = accentType === 'crypt' ? 6 : 4;
           const bevelTop = !mortar && (y <= rowTop + bevW || bx <= bevW);
           const bevelBot = !mortar && (y >= rowBot - bevW || bx >= bw - bevW - 1);
@@ -1188,19 +1169,13 @@
       return c;
     }
 
-    // ==========================================================================
-    // FLOOR-SPECIFIC ARCHITECTURAL RELIEF WALLS (256x256, Realistic Stone/Timber)
-    // B1F: Crypt Stone Blind Arch | B2F: Fluted Archive Pilaster | B3F: Mine Timber Frame
-    // B4F: Gothic Ribbed Stone Arch | B5F: Obsidian Monolith Pillar | B6F: Basalt Monolith
-    // ==========================================================================
     buildThemeFeatureWall(baseWall, floorId) {
       const c = this.createTexCanvas();
       const ctx = c.getContext('2d');
       ctx.drawImage(baseWall, 0, 0);
 
-      // Helper: draw realistic weathered stone/marble pilaster column with pixel-noise grain
       const drawStonePilaster = (x, y, w, h, rgbLight, rgbMid, rgbDark, flutes = 2) => {
-        // Cast drop shadow onto wall
+
         ctx.fillStyle = 'rgba(4, 5, 10, 0.52)';
         ctx.fillRect(x + 4, y + 2, w + 2, h);
 
@@ -1212,7 +1187,6 @@
         ctx.fillStyle = g;
         ctx.fillRect(x, y, w, h);
 
-        // Carved vertical fluting grooves
         if (flutes > 0) {
           const step = w / (flutes + 1);
           for (let fi = 1; fi <= flutes; fi++) {
@@ -1224,7 +1198,6 @@
           }
         }
 
-        // Subtle stone block seams & weathering grain on column
         for (let sy = y + 36; sy < y + h - 20; sy += 42) {
           ctx.fillStyle = 'rgba(4, 5, 10, 0.42)';
           ctx.fillRect(x, sy, w, 2);
@@ -1232,7 +1205,6 @@
           ctx.fillRect(x, sy + 2, w, 1);
         }
 
-        // Capital (top) & Plinth (bottom) stone blocks
         ctx.fillStyle = rgbLight;
         ctx.fillRect(x - 3, y, w + 6, 10);
         ctx.fillStyle = 'rgba(4, 5, 10, 0.50)';
@@ -1244,8 +1216,7 @@
       };
 
       if (floorId === 1) {
-        // --- B1F: SOLID CRYPT STONE PILASTERS & CARVED DADO MOLDING (NO DOOR-LIKE ARCH) ---
-        // Subtle carved stone dado rail & top cornice band so the wall stays unmistakably solid
+
         ctx.fillStyle = 'rgba(18, 22, 30, 0.34)';
         ctx.fillRect(42, 166, 172, 7);
         ctx.fillStyle = 'rgba(185, 195, 212, 0.15)';
@@ -1255,14 +1226,13 @@
         ctx.fillStyle = 'rgba(185, 195, 212, 0.13)';
         ctx.fillRect(42, 44, 172, 2);
 
-        // Flanking rough stone crypt buttress pilasters
         drawStonePilaster(14, 18, 28, 224, '#5a6275', '#424959', '#282d3a', 1);
         drawStonePilaster(214, 18, 28, 224, '#5a6275', '#424959', '#282d3a', 1);
         return c;
       }
 
       if (floorId === 2) {
-        // --- B2F: CLASSICAL ARCHIVE FLUTED STONE PILASTERS & LIGHT STONE PANEL ---
+
         ctx.fillStyle = 'rgba(8, 14, 16, 0.18)';
         ctx.fillRect(50, 38, 156, 184);
         ctx.strokeStyle = 'rgba(120, 185, 175, 0.16)';
@@ -1280,7 +1250,7 @@
       }
 
       if (floorId === 3) {
-        // --- B3F: EXCAVATED MINE TIMBER SUPPORT FRAME ---
+
         const drawMineTimber = (x, y, w, h, vert) => {
           ctx.fillStyle = 'rgba(5, 4, 3, 0.62)';
           ctx.fillRect(x + (vert ? 5 : 0), y + (vert ? 0 : 6), w, h);
@@ -1347,7 +1317,7 @@
       }
 
       if (floorId === 4) {
-        // --- B4F: GOTHIC RIBBED PILASTERS & CARVED STONE MOLDING (NO DOOR-LIKE ARCH) ---
+
         ctx.fillStyle = 'rgba(18, 6, 12, 0.22)';
         ctx.fillRect(44, 46, 168, 120);
         ctx.strokeStyle = 'rgba(195, 110, 128, 0.20)';
@@ -1364,7 +1334,7 @@
       }
 
       if (floorId === 5) {
-        // --- B5F: OBSIDIAN MONOLITH PILASTERS WITH ANTIQUE-GOLD BANDING ---
+
         ctx.fillStyle = 'rgba(5, 4, 10, 0.20)';
         ctx.fillRect(48, 32, 160, 196);
         ctx.strokeStyle = 'rgba(204, 164, 66, 0.26)';
@@ -1382,7 +1352,6 @@
         return c;
       }
 
-      // --- B6F: FRACTURED BASALT MONOLITH RIBS WITH SUBTLE DEEP-SEAM LUMINESCENCE ---
       ctx.fillStyle = 'rgba(4, 3, 12, 0.22)';
       ctx.fillRect(54, 28, 148, 202);
       for (const gx of [54, 202]) {
@@ -1398,20 +1367,15 @@
       return c;
     }
 
-    // ==========================================================================
-    // REUSABLE CANDLE & FLAME PAINTER (Beeswax Body, Drips, Wick & Multi-Layer Flame)
-    // ==========================================================================
     drawSingleCandle(ctx, cx, topY, botY, radius, theme, flameScale, leanX, stretchY, sparkSeed = 0) {
       const h = Math.max(8, botY - topY);
       const [gr, gg, gb] = theme.glowRgb;
 
-      // 1. Candle cast shadow on wall behind it
       ctx.fillStyle = 'rgba(6, 7, 12, 0.45)';
       ctx.beginPath();
       ctx.roundRect(cx - radius + 2.5, topY + 2, radius * 2, h, 2);
       ctx.fill();
 
-      // 2. Cylindrical beeswax body with 3D lighting
       const bodyGrad = ctx.createLinearGradient(cx - radius, topY, cx + radius, topY);
       bodyGrad.addColorStop(0.0, theme.waxShade);
       bodyGrad.addColorStop(0.28, theme.waxTop);
@@ -1422,7 +1386,6 @@
       ctx.roundRect(cx - radius, topY, radius * 2, h, [2, 2, 1, 1]);
       ctx.fill();
 
-      // 3. Subsurface translucent warm wax scattering near top rim!
       const sssH = Math.min(h * 0.62, radius * 2.8);
       const sssGrad = ctx.createLinearGradient(cx, topY - 1, cx, topY + sssH);
       sssGrad.addColorStop(0.0, `rgba(${gr}, ${gg}, ${gb}, 0.82)`);
@@ -1431,7 +1394,6 @@
       ctx.fillStyle = sssGrad;
       ctx.fillRect(cx - radius + 0.5, topY, radius * 2 - 1, sssH);
 
-      // 4. Concave melted wax pool ellipse on top
       ctx.fillStyle = theme.waxTop;
       ctx.beginPath();
       ctx.ellipse(cx, topY + 1.2, radius, Math.max(2.0, radius * 0.34), 0, 0, Math.PI * 2);
@@ -1441,7 +1403,6 @@
       ctx.ellipse(cx, topY + 1.4, radius * 0.72, Math.max(1.2, radius * 0.22), 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 5. Organic solidified wax drips & hanging wax icicles
       const drips = [
         { dx: -radius * 0.62, w: 2.4, len: h * 0.52 + ((sparkSeed * 5) % 9) },
         { dx:  radius * 0.18, w: 2.8, len: h * 0.78 + ((sparkSeed * 7) % 11) },
@@ -1460,13 +1421,11 @@
         ctx.roundRect(dx - dr.w * 0.5, topY + 1.5, dr.w, dLen, dr.w * 0.5);
         ctx.fill();
 
-        // Teardrop bead at end of wax drip
         ctx.beginPath();
         ctx.arc(dx, topY + 1.5 + dLen, dr.w * 0.66, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 6. Charred braided wick + glowing ember tip
       const wickH = Math.max(4.5, radius * 0.68);
       const wickTopX = cx + leanX * 0.22;
       const wickTopY = topY - wickH + 1.5;
@@ -1483,14 +1442,12 @@
       ctx.arc(wickTopX, wickTopY + 0.5, 1.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // 7. Multi-layered animated teardrop flame
       const fBaseY = wickTopY + 1.5;
       const fH = (22 * flameScale) * stretchY;
       const fW = (7.4 * flameScale) * (1.0 / Math.sqrt(stretchY));
       const tipX = wickTopX + leanX;
       const tipY = fBaseY - fH;
 
-      // Soft individual flame aura
       const haloR = fH * 1.45;
       const halo = ctx.createRadialGradient(wickTopX + leanX * 0.35, fBaseY - fH * 0.42, 1, wickTopX + leanX * 0.35, fBaseY - fH * 0.42, haloR);
       halo.addColorStop(0.0, `rgba(${gr}, ${gg}, ${gb}, 0.56)`);
@@ -1501,13 +1458,11 @@
       ctx.arc(wickTopX + leanX * 0.35, fBaseY - fH * 0.42, haloR, 0, Math.PI * 2);
       ctx.fill();
 
-      // Blue oxygen collar at base of flame
       ctx.fillStyle = 'rgba(82, 152, 255, 0.52)';
       ctx.beginPath();
       ctx.ellipse(wickTopX, fBaseY - 1.5, fW * 0.58, fW * 0.45, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Helper for organic teardrop flame path
       const fillTeardrop = (scaleW, scaleH, yOff, fillStyle) => {
         const rw = fW * scaleW;
         const rh = fH * scaleH;
@@ -1528,9 +1483,6 @@
       fillTeardrop(0.38, 0.48, -1.5, theme.flameCore);
     }
 
-    // ==========================================================================
-    // ORNATE 3-CANDLE GOTHIC WROUGHT-IRON WALL CANDELABRA (8 Animated Frames)
-    // ==========================================================================
     buildCandelabraFrame(baseWall, floorId, frameIdx) {
       const c = this.createTexCanvas();
       const ctx = c.getContext('2d');
@@ -1538,18 +1490,16 @@
       const [gr, gg, gb] = theme.glowRgb;
       ctx.drawImage(baseWall, 0, 0);
 
-      const midX = TEX_SIZE * 0.5; // 128
+      const midX = TEX_SIZE * 0.5;
       const t = (frameIdx / CANDLE_FRAMES) * Math.PI * 2;
       const pulse = 0.95 + Math.sin(t) * 0.05;
 
-      // 1. Subtle soot trace above single wall sconce
       const soot = ctx.createRadialGradient(midX, 68, 3, midX, 68, 26);
       soot.addColorStop(0, 'rgba(6, 6, 10, 0.30)');
       soot.addColorStop(1, 'rgba(6, 6, 10, 0)');
       ctx.fillStyle = soot;
       ctx.fillRect(midX - 28, 36, 56, 56);
 
-      // 2. Soft, understated candlelight wash on surrounding stone
       const glowY = 94;
       const outerGlow = ctx.createRadialGradient(midX, glowY, 4, midX, glowY, 68 * pulse);
       outerGlow.addColorStop(0.0, `rgba(255, 244, 210, ${(0.30 * pulse).toFixed(3)})`);
@@ -1559,7 +1509,6 @@
       ctx.fillStyle = outerGlow;
       ctx.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
 
-      // 3. Compact wrought-iron wall backplate shadow & plate
       ctx.fillStyle = 'rgba(5, 6, 10, 0.55)';
       ctx.beginPath();
       ctx.moveTo(midX + 2, 114);
@@ -1589,7 +1538,6 @@
       ctx.lineWidth = 1.1;
       ctx.stroke();
 
-      // Forged iron mounting rivets & socket collar (actual bracket arm & candle render in true 3D!)
       ctx.fillStyle = '#cfa048';
       for (const ry of [120, 166]) {
         ctx.beginPath();
@@ -1604,7 +1552,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Small forged iron ring at base
       ctx.strokeStyle = '#b98d3b';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
@@ -1614,9 +1561,6 @@
       return c;
     }
 
-    // ==========================================================================
-    // GOTHIC VOTIVE NICHE / RELIC ALCOVE (4 Animated Frames)
-    // ==========================================================================
     buildAlcoveFrame(baseWall, floorId, frameIdx) {
       const c = this.createTexCanvas();
       const ctx = c.getContext('2d');
@@ -1631,7 +1575,6 @@
       const botY = 190;
       const t = (frameIdx / ALCOVE_FRAMES) * Math.PI * 2;
 
-      // Outer carved stone arch surround
       ctx.save();
       ctx.strokeStyle = 'rgba(10, 11, 16, 0.78)';
       ctx.lineWidth = 10;
@@ -1648,7 +1591,6 @@
       ctx.lineWidth = 5;
       ctx.stroke();
 
-      // Deep recessed gothic alcove interior
       ctx.beginPath();
       ctx.moveTo(midX - nW / 2, botY);
       ctx.lineTo(midX - nW / 2, archShoulderY);
@@ -1665,16 +1607,14 @@
       ctx.fillStyle = cavGrad;
       ctx.fillRect(midX - nW / 2, topY, nW, botY - topY);
 
-      // Warm inner votive glow inside niche
       const inGlow = ctx.createRadialGradient(midX, botY - 26, 4, midX, botY - 26, 62);
       inGlow.addColorStop(0, `rgba(${gr}, ${gg}, ${gb}, 0.44)`);
       inGlow.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = inGlow;
       ctx.fillRect(midX - nW / 2, topY, nW, botY - topY);
 
-      // Floor-specific relic inside the niche
       if (floorId === 1) {
-        // Ancient Crypt Skull & Dawn Cross
+
         ctx.fillStyle = '#d5cab4';
         ctx.beginPath();
         ctx.arc(midX, 152, 14, Math.PI * 1.1, Math.PI * -0.1, false);
@@ -1696,7 +1636,7 @@
         ctx.closePath();
         ctx.fill();
       } else if (floorId === 2) {
-        // Floating Arcane Crystal & Grimoire
+
         ctx.fillStyle = '#3b2848';
         ctx.fillRect(midX - 18, 168, 36, 12);
         ctx.fillStyle = '#e8dec8';
@@ -1718,7 +1658,7 @@
         ctx.closePath();
         ctx.fill();
       } else if (floorId === 3) {
-        // Glowing Magma Furnace Grate
+
         const lavaG = ctx.createLinearGradient(midX, topY + 20, midX, botY);
         lavaG.addColorStop(0, '#421208');
         lavaG.addColorStop(0.6, '#d9480f');
@@ -1733,7 +1673,7 @@
           ctx.fillRect(midX - 44, gy, 88, 4.5);
         }
       } else if (floorId === 4) {
-        // Crimson Sanctum Chalice & Rose Halo
+
         ctx.strokeStyle = 'rgba(255, 107, 129, 0.42)';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -1752,7 +1692,7 @@
         ctx.ellipse(midX, 146, 11, 3.2, 0, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Sovereign Dragon Eye Reliquary
+
         ctx.strokeStyle = '#ffe066';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -1764,19 +1704,17 @@
         orbG.addColorStop(1, '#6c3483');
         ctx.fillStyle = orbG;
         ctx.fill();
-        // Slit dragon pupil
+
         ctx.fillStyle = '#12081c';
         ctx.beginPath();
         ctx.ellipse(midX, 144, 2.6, 11, 0, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Twin small votive stub candles on the stone niche sill
       this.drawSingleCandle(ctx, midX - 28, 166, 186, 5.2, theme, 0.68, Math.sin(t) * 2.0, 0.96, 4);
       this.drawSingleCandle(ctx, midX + 28, 170, 186, 4.8, theme, 0.64, Math.cos(t) * 2.0, 0.96, 5);
       ctx.restore();
 
-      // Carved stone sill ledge beneath niche
       ctx.fillStyle = 'rgba(8, 9, 14, 0.72)';
       ctx.fillRect(midX - nW / 2 - 8, botY + 8, nW + 16, 6);
       ctx.fillStyle = '#4e5468';
@@ -1784,7 +1722,6 @@
       ctx.fillStyle = 'rgba(255, 240, 200, 0.34)';
       ctx.fillRect(midX - nW / 2 - 10, botY - 2, nW + 20, 2);
 
-      // Soft outer glow spilling onto stone sill
       const outG = ctx.createRadialGradient(midX, botY - 18, 4, midX, botY - 18, 56);
       outG.addColorStop(0, `rgba(${gr}, ${gg}, ${gb}, 0.24)`);
       outG.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1794,9 +1731,6 @@
       return c;
     }
 
-    // ==========================================================================
-    // TATTERED HERALDIC WALL BANNER / TAPESTRY
-    // ==========================================================================
     buildBannerWall(baseWall, floorId) {
       const c = this.createTexCanvas();
       const ctx = c.getContext('2d');
@@ -1808,7 +1742,6 @@
       const topY = 38;
       const botY = 204;
 
-      // Drop shadow behind banner
       ctx.fillStyle = 'rgba(6, 7, 12, 0.58)';
       ctx.beginPath();
       ctx.moveTo(midX - bW / 2 + 4, topY + 4);
@@ -1819,7 +1752,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Wrought-iron crossbar & brass spear finials
       ctx.fillStyle = '#242936';
       ctx.fillRect(midX - bW / 2 - 14, topY - 4, bW + 28, 5);
       ctx.fillStyle = 'rgba(255,255,255,0.28)';
@@ -1835,7 +1767,6 @@
         ctx.fill();
       }
 
-      // Tattered swallowtail banner cloth path
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(midX - bW / 2, topY);
@@ -1856,20 +1787,17 @@
       ctx.fillStyle = clothGrad;
       ctx.fillRect(midX - bW / 2, topY, bW, botY - topY + 10);
 
-      // Vertical cloth drape folds
       for (let fx = midX - bW / 2; fx < midX + bW / 2; fx += 2) {
         const fold = Math.sin((fx - midX) * 0.16) * 0.16;
         ctx.fillStyle = fold > 0 ? `rgba(255,255,255,${fold.toFixed(3)})` : `rgba(0,0,0,${(-fold * 1.4).toFixed(3)})`;
         ctx.fillRect(fx, topY, 2, botY - topY + 6);
       }
 
-      // Gold embroidered inner border
       ctx.strokeStyle = theme.bannerTrim;
       ctx.globalAlpha = 0.78;
       ctx.lineWidth = 2.2;
       ctx.strokeRect(midX - bW / 2 + 7, topY + 7, bW - 14, botY - topY - 22);
 
-      // Heraldic emblem in center of banner
       const cy = 108;
       ctx.fillStyle = theme.bannerTrim;
       ctx.strokeStyle = theme.bannerTrim;
@@ -1877,7 +1805,7 @@
       ctx.beginPath();
       ctx.arc(midX, cy, 20, 0, Math.PI * 2);
       ctx.stroke();
-      // Vertical sword / diamond crest
+
       ctx.beginPath();
       ctx.moveTo(midX, cy - 28);
       ctx.lineTo(midX + 5, cy + 16);
@@ -1891,9 +1819,6 @@
       return c;
     }
 
-    // ==========================================================================
-    // HEAVY HANGING IRON CHAINS & DUNGEON WALL RINGS
-    // ==========================================================================
     buildChainsWall(baseWall, floorId) {
       const c = this.createTexCanvas();
       const ctx = c.getContext('2d');
@@ -1901,7 +1826,7 @@
       ctx.drawImage(baseWall, 0, 0);
 
       const drawChainColumn = (cx, topY, links, hasCuff) => {
-        // Forged iron anchor plate
+
         ctx.fillStyle = 'rgba(6, 7, 11, 0.65)';
         ctx.beginPath();
         ctx.arc(cx + 2, topY + 2, 9, 0, Math.PI * 2);
@@ -1947,8 +1872,6 @@
 
       drawChainColumn(84, 52, 11, true);
       drawChainColumn(172, 60, 9, true);
-
-      // Pure forged iron chains on stone (no pasted rune icons)
 
       return c;
     }
@@ -2174,14 +2097,12 @@
       return c;
     }
 
-    // Realistic concealed stone arch seam for Secret Doors ('S')
     buildSecretWall(baseWall, accentColor = '#f0c469') {
       const c = this.createTexCanvas();
       const ctx = c.getContext('2d');
       ctx.drawImage(baseWall, 0, 0);
       const mid = TEX_SIZE * 0.5;
 
-      // Recessed dark stone doorway hairline crack
       ctx.strokeStyle = 'rgba(6, 7, 12, 0.82)';
       ctx.lineWidth = 3.2;
       ctx.beginPath();
@@ -2192,7 +2113,6 @@
       ctx.lineTo(198, TEX_SIZE - 16);
       ctx.stroke();
 
-      // Faint mysterious draft-light glint along seam
       ctx.strokeStyle = accentColor;
       ctx.globalAlpha = 0.42;
       ctx.lineWidth = 1.2;
@@ -2201,7 +2121,6 @@
       ctx.setLineDash([]);
       ctx.globalAlpha = 1.0;
 
-      // Disguised protruding stone catch block & subtle rune mark
       ctx.fillStyle = 'rgba(12, 14, 20, 0.65)';
       ctx.fillRect(174, 126, 16, 12);
       ctx.fillStyle = 'rgba(235, 210, 155, 0.32)';
@@ -2339,7 +2258,6 @@
       return false;
     }
 
-    // Deterministic corridor decoration picker per wall face (mapX, mapY, side)
     pickWallDecor(ch, mapX, mapY, side, floorId, state, isJamb, now) {
       const f = Math.min(6, Math.max(1, floorId));
       if (ch === 'S' && !state.discoveredSecrets?.[`${floorId}:${mapX},${mapY}`]) {
@@ -2351,7 +2269,6 @@
 
       const phase = this.hash(mapX * 3 + side, mapY * 5 + floorId, 77);
 
-      // Sparse, natural single-candle wall sconces (~7% of walls; never on opposite or adjacent faces)
       if (side === 0 && ((Math.floor(mapX / 2) + mapY) % 4 === 0)) {
         const h = this.hash(mapX * 7 + 3, mapY * 11 + 5, floorId * 17 + 1);
         if (h < 0.28) {
@@ -2366,7 +2283,6 @@
         }
       }
 
-      // Deterministic floor-specific architectural features (stone arches, pilasters, mine timbers)
       const dh = this.hash(mapX * 19 + side * 7, mapY * 23 + floorId * 13, 91);
       const featureRate = (f === 3) ? 0.26 : 0.18;
       if (dh < featureRate) {
@@ -2407,7 +2323,7 @@
       ctx.fillRect(0, Math.max(0, horizon), W, Math.max(0, H - horizon));
 
       if (!inDarkZone) {
-        // Subtle player-lantern reflection sheen on damp stone flagstones
+
         const sheen = ctx.createRadialGradient(W * 0.5, H * 0.96, 12, W * 0.5, H * 0.88, W * 0.40);
         sheen.addColorStop(0.0, `rgba(${gr}, ${gg}, ${gb}, 0.055)`);
         sheen.addColorStop(0.55, `rgba(${gr}, ${gg}, ${gb}, 0.018)`);
@@ -2416,9 +2332,8 @@
         ctx.fillRect(0, Math.max(0, horizon), W, Math.max(0, H - horizon));
       }
 
-      // Floor-specific ceiling architecture
       if (fIdx === 6 && !inDarkZone) {
-        // B6F: Starry cosmic void ceiling
+
         for (let si = 0; si < 34; si++) {
           const sx = ((this.hash(si, 7, 101) * 1.4 - (this.curAngle / (Math.PI * 2))) % 1 + 1) % 1 * W;
           const sy = this.hash(si, 13, 103) * Math.max(10, horizon - 14);
@@ -2427,7 +2342,7 @@
           ctx.fillRect(sx, sy, si % 4 === 0 ? 2 : 1.3, si % 4 === 0 ? 2 : 1.3);
         }
       } else if (fIdx === 3) {
-        // B3F: Heavy wooden mine ceiling timber beams
+
         for (let py = horizon - 14; py > 0; py -= Math.max(10, Math.floor((horizon - py) * 0.32))) {
           const t = Math.min(1, (horizon - py) / Math.max(1, horizon));
           const beamH = Math.max(2, Math.floor(6 * t));
@@ -2437,7 +2352,7 @@
           ctx.fillRect(0, py, W, 1.5);
         }
       } else {
-        // Vaulted stone / gothic / obsidian ceiling ribs
+
         ctx.lineWidth = 1;
         for (let py = horizon - 12; py > 0; py -= Math.max(7, Math.floor((horizon - py) * 0.25))) {
           const t = Math.min(1, (horizon - py) / Math.max(1, horizon));
@@ -2451,7 +2366,6 @@
         }
       }
 
-      // B4F: Crimson cathedral center carpet runner
       if (fIdx === 4 && !inDarkZone) {
         ctx.fillStyle = 'rgba(116, 16, 38, 0.34)';
         ctx.beginPath();
@@ -2466,7 +2380,6 @@
         ctx.stroke();
       }
 
-      // Perspective flagstone / mine / astral floor courses
       for (let py = horizon + 10; py < H; py += Math.max(7, Math.floor((py - horizon) * 0.22))) {
         const t = Math.min(1, (py - horizon) / Math.max(1, H - horizon));
         ctx.strokeStyle = fIdx === 6 && !inDarkZone
@@ -2803,7 +2716,6 @@
           const sideShade = (side === 1 ? 0.20 : 0) + (isJamb ? 0.10 : 0);
           let distFog = Math.min(0.95, (perpWallDist / (maxTorchDist * flicker)) + sideShade);
 
-          // Self-luminous candlelight pierce & 3D wall sconce anchor registration
           if (decor.emissive > 0 && !inDarkZone && perpWallDist < maxTorchDist * 1.28) {
             const du = Math.abs(u - 0.5);
             if (du < 0.36) {
@@ -2836,7 +2748,6 @@
           }
         }
 
-        // Render overhead stone archways for any open doorways the ray passed through
         for (let oi = passOverlays.length - 1; oi >= 0; oi--) {
           const ov = passOverlays[oi];
           if (ov.dist >= perpWallDist) continue;
@@ -2867,7 +2778,6 @@
         }
       }
 
-      // Render true 3D protruding wrought-iron wall sconces, beeswax candles, flames & floor pools
       if (candleLights.size > 0 && !inDarkZone) {
         this.draw3DWallCandles(ctx, W, H, horizon, dirX, dirY, planeX, planeY, candleLights, maxTorchDist, fIdx, now);
       }
@@ -2948,7 +2858,6 @@
         const falloff = Math.max(0, 1 - sc.ty / (maxTorchDist * 1.12));
         if (falloff <= 0.02) continue;
 
-        // Tangent right-vector along the wall face
         const ux = -sc.ny;
         const uy = sc.nx;
         const proj = (u, outD, wz) => {
@@ -2974,7 +2883,6 @@
         const cRight = Math.min(W - 1, Math.ceil(pCenter.sx + halfSpan));
         if (cLeft > cRight) continue;
 
-        // Per-column depth clip against zBuffer & doorway archClipY
         const depthTest = sc.ty - 0.02;
         const spans = [];
         let sStart = -1;
@@ -3058,27 +2966,25 @@
         const swayU = Math.sin(animT) * 0.0065 + Math.cos(animT * 1.9) * 0.0025;
         const pulse = 0.94 + Math.sin(animT * 1.4) * 0.06;
 
-        // 1. Cast shadow of protruding iron arm onto stone wall
         fillPoly3D(
           [[-0.016, 0.003, -0.040], [0.020, 0.003, -0.040], [0.016, 0.003, -0.145], [-0.012, 0.003, -0.145]],
           `rgba(4, 5, 10, ${(0.42 * falloff).toFixed(3)})`
         );
 
-        // 2. 3D Wrought-iron diagonal scroll brace & horizontal bracket arm
         const armW = 0.011;
-        // Diagonal brace from wall socket (-0.125) up to under-cup (outD=0.108, wz=-0.032)
+
         fillPoly3D(
           [[-armW, 0.005, -0.125], [armW, 0.005, -0.125], [armW * 0.85, 0.110, -0.032], [-armW * 0.85, 0.110, -0.032]],
           '#181c26', 'rgba(205, 175, 115, 0.22)', 0.8
         );
-        // Side profile of diagonal brace (visible when viewing wall obliquely!)
+
         const camLocalU = (this.curX - sc.wallWx) * ux + (this.curY - sc.wallWy) * uy;
         const sideU = camLocalU >= 0 ? armW : -armW;
         fillPoly3D(
           [[sideU, 0.005, -0.125], [sideU, 0.005, -0.108], [sideU * 0.85, 0.110, -0.022], [sideU * 0.85, 0.110, -0.035]],
           '#293042'
         );
-        // Horizontal main iron bar from wall (outD=0.004) out to candle base (outD=0.132)
+
         fillPoly3D(
           [[-armW, 0.004, -0.020], [armW, 0.004, -0.020], [armW, 0.132, -0.020], [-armW, 0.132, -0.020]],
           '#353d52', 'rgba(255, 224, 165, 0.26)', 0.8
@@ -3088,18 +2994,16 @@
           '#1d222e'
         );
 
-        // 3. 3D Octagonal Brass Drip Cup (Bobeche) at outD = 0.125
         const cupOut = 0.125;
         const rTop = 0.044;
         const rBot = 0.025;
         const zCupTop = -0.012;
         const zCupBot = -0.030;
         const cupSegs = 8;
-        // View angle around candle vertical axis so we draw front-facing facets cleanly
+
         const camOut = (this.curX - sc.wallWx) * sc.nx + (this.curY - sc.wallWy) * sc.ny - cupOut;
         const viewAng = Math.atan2(camOut, camLocalU);
 
-        // Cup interior dark wax basin
         const topRing = [];
         for (let k = 0; k < cupSegs; k++) {
           const a = (k / cupSegs) * Math.PI * 2;
@@ -3107,7 +3011,6 @@
         }
         fillPoly3D(topRing, '#2b2015', 'rgba(255, 222, 148, 0.38)', 0.8);
 
-        // Front-facing brass cup facets
         for (let k = 0; k < cupSegs; k++) {
           const a0 = (k / cupSegs) * Math.PI * 2;
           const a1 = ((k + 1) / cupSegs) * Math.PI * 2;
@@ -3126,7 +3029,6 @@
           ], `rgb(${br}, ${bg}, ${bb})`);
         }
 
-        // 4. 3D Cylindrical Beeswax Candle Body (wz: -0.013 -> +0.114)
         const rWax = 0.021;
         const zWaxBot = -0.013;
         const zWaxTop = 0.114;
@@ -3147,7 +3049,6 @@
           ], colHex);
         }
 
-        // 3D Melted wax drip ridge down the front-side of the candle
         const dripAng = viewAng - 0.35;
         const du0 = Math.cos(dripAng) * (rWax * 1.06);
         const dd0 = cupOut + Math.sin(dripAng) * (rWax * 1.06);
@@ -3159,7 +3060,6 @@
           [(du0 + du1) * 0.5, (dd0 + dd1) * 0.5, zWaxTop - 0.058]
         ], theme.waxTop);
 
-        // Glowing translucent top wax rim
         const waxTopRing = [];
         for (let k = 0; k < waxSegs; k++) {
           const a = (k / waxSegs) * Math.PI * 2;
@@ -3167,7 +3067,6 @@
         }
         fillPoly3D(waxTopRing, theme.waxTop);
 
-        // 5. 3D Charred Wick & Multi-Layered Swaying Flame
         const pWickBase = proj(0, cupOut, zWaxTop);
         const pWickTip  = proj(swayU * 0.28, cupOut, zWaxTop + 0.018);
         const pFlameTop = proj(swayU, cupOut, zWaxTop + 0.082 * pulse);
@@ -3182,7 +3081,7 @@
           ctx.stroke();
 
           const fw = Math.max(2.2, scalePx * 0.017 * pulse);
-          // Soft additive halo right around 3D flame
+
           ctx.save();
           ctx.globalCompositeOperation = 'screen';
           const bloomR = Math.max(9, scalePx * 0.16);
@@ -3196,7 +3095,6 @@
           ctx.arc(pFlameMid.sx, pFlameMid.sy, bloomR, 0, Math.PI * 2);
           ctx.fill();
 
-          // Floor bounce light pool directly beneath 3D candle
           const pFloor = proj(0, 0.18, -0.495);
           if (pFloor && pFloor.sy > horizon && pFloor.sy < H + 40) {
             const poolRx = Math.max(12, scalePx * 0.26);
@@ -3215,7 +3113,6 @@
           }
           ctx.restore();
 
-          // Outer teardrop flame
           const drawTeardrop = (baseX, baseY, tipX, tipY, rad, color) => {
             ctx.fillStyle = color;
             ctx.beginPath();
@@ -3259,7 +3156,6 @@
       const ry = fx;
       const NEAR_Y = 0.11;
 
-      // Camera coordinates in orthonormal stair-local space (u = right, v = front, wz = vertical)
       const relCamX = this.curX - cx;
       const relCamY = this.curY - cy;
       const camU = relCamX * rx + relCamY * ry;
@@ -3348,7 +3244,6 @@
           : `rgb(${Math.round(r * m)}, ${Math.round(g * m)}, ${Math.round(b * m)})`;
       };
 
-      // Watertight 6-face solid stone block with exact half-space visibility culling
       const drawSolidBox3D = (u0, u1, v0, v1, z0, z1, colors, strokeCol = null) => {
         if (camU < u0 && colors.left) {
           fillQuad3D([[u0, v0, z0], [u0, v1, z0], [u0, v1, z1], [u0, v0, z1]], colors.left, strokeCol, 0.9);
@@ -3370,7 +3265,6 @@
         }
       };
 
-      // Exact BSP back-to-front ordering helper for disjoint intervals along an axis
       const sortIntervalsBSP = (items, camPos) => {
         const before = items.filter(it => it.max <= camPos).sort((a, b) => a.min - b.min);
         const after  = items.filter(it => it.min >= camPos).sort((a, b) => b.max - a.max);
@@ -3379,9 +3273,7 @@
       };
 
       if (isUp) {
-        // ======================================================================
-        // WATERTIGHT SOLID 3D STAIRCASE UP (Fills Alcove [-0.50, 0.50] Completely)
-        // ======================================================================
+
         const hw = 0.38;
         const vFront = 0.46;
         const vBack = -0.48;
@@ -3390,7 +3282,6 @@
         const stepRise = 1.00 / steps;
         const mortar = shade(20, 22, 32, 0.92);
 
-        // Opaque back wall bulkhead & warm upper stairwell portal at ceiling
         fillQuad3D([[-0.50, -0.495, -0.50], [0.50, -0.495, -0.50], [0.50, -0.495, 0.50], [-0.50, -0.495, 0.50]], shade(36, 40, 54, 0.72));
         fillQuad3D([[-hw, vBack, 0.495], [hw, vBack, 0.495], [hw, 0.08, 0.495], [-hw, 0.08, 0.495]], shade(255, 222, 148, 0.78));
 
@@ -3405,7 +3296,7 @@
           const orderedSteps = sortIntervalsBSP(rawSteps, camV);
           for (const stp of orderedSteps) {
             const warm = 0.94 + (stp.s / steps) * 0.30;
-            // Solid stone block from floor (-0.50) all the way to zt -> ZERO hollow gaps!
+
             drawSolidBox3D(-hw, hw, stp.vb, stp.vf, -0.50, stp.zt, {
               top:    shade(134, 136, 152, 1.00 * warm),
               bottom: shade(54, 58, 72, 0.80 * warm),
@@ -3415,14 +3306,13 @@
               right:  shade(62, 66, 82, 0.84 * warm)
             }, mortar);
 
-            // Stone slab joint seams, front nosing highlight & subtle fracture mark
             const zPrev = stp.zt - stepRise;
             if (camV > stp.vf) {
-              // Ambient shadow crease at base of riser
+
               fillQuad3D([[-hw, stp.vf + 0.001, zPrev], [hw, stp.vf + 0.001, zPrev], [hw, stp.vf + 0.001, zPrev + 0.024], [-hw, stp.vf + 0.001, zPrev + 0.024]], shade(14, 16, 24, 0.85));
-              // Beveled stone lip highlight along step nosing
+
               strokeLine3D([-hw + 0.01, stp.vf + 0.001, stp.zt - 0.004], [hw - 0.01, stp.vf + 0.001, stp.zt - 0.004], shade(216, 206, 182, 0.72 * warm), 1.2);
-              // Alternating stone block vertical mortar joint on riser
+
               const jU = (stp.s % 2 === 0) ? -0.12 : 0.14;
               strokeLine3D([jU, stp.vf + 0.002, zPrev], [jU, stp.vf + 0.002, stp.zt], mortar, 1.0);
             }
@@ -3437,7 +3327,7 @@
         };
 
         const renderCheekWall = (u0, u1) => {
-          // Stepped/solid masonry cheek stringer flush with alcove side wall (±0.50)
+
           const segs = 4;
           const segD = (vFront - vBack) / segs;
           const rawSegs = [];
@@ -3459,7 +3349,6 @@
           }
         };
 
-        // Partition along u: left cheek [-0.50, -hw], center steps [-hw, hw], right cheek [hw, 0.50]
         const uSlices = sortIntervalsBSP([
           { min: -0.50, max: -hw, draw: () => renderCheekWall(-0.50, -hw) },
           { min: -hw,   max:  hw, draw: renderCenterStepsUp },
@@ -3467,15 +3356,12 @@
         ], camU);
         for (const sl of uSlices) sl.draw();
 
-        // Subtle warm golden light shaft descending onto upper steps
         fillQuad3D(
           [[-hw * 0.74, vBack * 0.86, 0.49], [hw * 0.74, vBack * 0.86, 0.49], [hw * 0.88, vFront * 0.55, -0.46], [-hw * 0.88, vFront * 0.55, -0.46]],
           `rgba(255, 224, 148, ${(0.12 * lightRatio).toFixed(3)})`
         );
       } else {
-        // ======================================================================
-        // WATERTIGHT SUNKEN 3D STAIRWELL DOWN (Floor-Clipped + Solid 3D Blocks)
-        // ======================================================================
+
         const hw = 0.36;
         const vFront = 0.44;
         const vBack = -0.40;
@@ -3485,14 +3371,11 @@
         const curbW = 0.085;
         const mortar = shade(18, 20, 30, 0.92);
 
-        // 1. Stone floor threshold slab at front of opening so tile floor looks anchored
         fillQuad3D(
           [[-hw - curbW, vFront, zFloor], [hw + curbW, vFront, zFloor], [hw + curbW, 0.50, zFloor], [-hw - curbW, 0.50, zFloor]],
           shade(96, 100, 118, 0.92), mortar, 0.9
         );
 
-        // 2. Clip the ENTIRE sunken shaft & steps strictly to the 2D screen polygon of the
-        //    floor opening [-hw, hw] x [vBack, vFront] at wz = -0.50 -> ZERO X-ray / see-through!
         const holePoly = clipPoly3D([
           [-hw, vBack, zFloor],
           [hw,  vBack, zFloor],
@@ -3511,11 +3394,10 @@
           ctx.fill();
           ctx.clip();
 
-          // Watertight interior masonry walls of the sunken stairwell shaft
           if (camV > vBack) {
-            // Far back shaft wall facing the entrance
+
             fillQuad3D([[-hw, vBack, zDeep], [hw, vBack, zDeep], [hw, vBack, zFloor], [-hw, vBack, zFloor]], shade(26, 30, 42, 0.58), mortar, 0.9);
-            // Horizontal masonry courses on back shaft wall
+
             for (let kz = 1; kz <= 3; kz++) {
               const zz = zFloor - kz * ((zFloor - zDeep) / 4);
               strokeLine3D([-hw, vBack + 0.002, zz], [hw, vBack + 0.002, zz], shade(12, 14, 22, 0.85), 1.0);
@@ -3524,7 +3406,7 @@
           if (camV < vFront) {
             fillQuad3D([[hw, vFront, zDeep], [-hw, vFront, zDeep], [-hw, vFront, zFloor], [hw, vFront, zFloor]], shade(24, 28, 40, 0.54));
           }
-          // Left shaft inner wall (x = -hw, visible when camU > -hw)
+
           if (camU > -hw) {
             fillQuad3D([[-hw, vFront, zDeep], [-hw, vBack, zDeep], [-hw, vBack, zFloor], [-hw, vFront, zFloor]], shade(38, 42, 58, 0.72), mortar, 0.9);
             for (let kz = 1; kz <= 3; kz++) {
@@ -3532,7 +3414,7 @@
               strokeLine3D([-hw + 0.002, vFront, zz], [-hw + 0.002, vBack, zz], shade(14, 16, 24, 0.85), 0.9);
             }
           }
-          // Right shaft inner wall (x = +hw, visible when camU < +hw)
+
           if (camU < hw) {
             fillQuad3D([[hw, vBack, zDeep], [hw, vFront, zDeep], [hw, vFront, zFloor], [hw, vBack, zFloor]], shade(38, 42, 58, 0.72), mortar, 0.9);
             for (let kz = 1; kz <= 3; kz++) {
@@ -3541,7 +3423,6 @@
             }
           }
 
-          // Solid 3D descending stone steps sorted by exact BSP camera order along v
           const steps = 6;
           const stepDepth = (vFront - vBack) / steps;
           const stepDrop = (zFloor - zDeep) / (steps + 0.6);
@@ -3563,14 +3444,12 @@
               right: shade(50, 54, 70, dim * 0.80)
             }, shade(16, 18, 28, 0.92));
 
-            // Step nosing highlight & slab joint seam
             const nosingV = camV >= stp.vb ? stp.vb : stp.vf;
             strokeLine3D([-hw + 0.01, nosingV, stp.zTop + 0.002], [hw - 0.01, nosingV, stp.zTop + 0.002], shade(196, 204, 225, 0.58 * dim), 1.1);
             const jU = (stp.s % 2 === 0) ? -0.11 : 0.12;
             strokeLine3D([jU, stp.vb + 0.005, stp.zTop + 0.002], [jU, stp.vf - 0.005, stp.zTop + 0.002], shade(20, 22, 32, 0.90), 0.9);
           }
 
-          // Deep abyssal shadow fade at bottom of stairwell
           fillQuad3D(
             [[-hw, vBack, zFloor - 0.01], [hw, vBack, zFloor - 0.01], [hw, vBack + stepDepth * 1.4, zFloor - 0.01], [-hw, vBack + stepDepth * 1.4, zFloor - 0.01]],
             'rgba(4, 5, 10, 0.42)'
@@ -3578,7 +3457,6 @@
           ctx.restore();
         }
 
-        // 3. Solid 3D raised stone parapet curbs around Back, Left, and Right edges of opening
         const curbColors = {
           top:   shade(122, 126, 144, 0.96),
           front: shade(82, 86, 104, 0.90),
@@ -3885,11 +3763,10 @@
               const padY = dh * shObj.padRatio;
               const fullW = dw + padX * 2;
               const fullH = dh + padY * 2;
-              // Local coordinates relative to ground contact line (y = 0 at real sprite bottom)
+
               const drawLocalX = -dw / 2 - padX;
               const drawLocalY = -dh + padSink - padY;
 
-              // Layer 1: Projected Silhouette Shadow (matches exact object shape & perspective angle)
               ctx.save();
               ctx.translate(screenX, groundY + Math.max(1.2, dh * 0.024));
               ctx.transform(1.04, 0, -0.10, 0.28, 0, 0);
@@ -3897,7 +3774,6 @@
               ctx.drawImage(shObj.canvas, drawLocalX, drawLocalY, fullW, fullH);
               ctx.restore();
 
-              // Layer 2: Tight Contact Rim directly hugging the base edge (prevents floating gap)
               ctx.save();
               ctx.translate(screenX, groundY + Math.max(0.8, dh * 0.012));
               ctx.transform(1.02, 0, 0, 0.14, 0, 0);
@@ -3986,7 +3862,7 @@
           const bKey = this.sprites[p.bossId] ? p.bossId : 'boss_dragon';
           drawGroundedProp(bKey, 0.92, 0.94, 0, 1.15);
         } else if (p.type === 'bossShadow') {
-          // Faint spectral wisp glow only (boss spirit sprite hidden until awakened)
+
           const t = performance.now();
           const pulse = 0.82 + 0.18 * Math.sin(t * 0.0026);
           const dim = p.isCooling ? 0.52 : 1.0;
@@ -4037,7 +3913,7 @@
           ctx.fill();
           ctx.stroke();
         } else if (p.type === 'spinner') {
-          // Subtle worn floor plate mark without glowing magic rings
+
           const rx = Math.max(5, spriteW * 0.22);
           const ry = Math.max(2, rx * 0.26);
           ctx.save();
@@ -4287,7 +4163,6 @@
         }
       }
 
-      // Draw Party Arrow
       const cx = padX + (state.x - startX + 0.5) * cell;
       const cy = padY + (state.y - startY + 0.5) * cell;
       const ang = (-Math.PI / 2) + state.dir * (Math.PI / 2);

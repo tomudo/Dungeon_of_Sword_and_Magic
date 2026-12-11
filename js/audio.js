@@ -1,7 +1,3 @@
-// ============================================================================
-// Dungeon of Sword & Magic Audio Engine (Web Audio API + file:// Audio Fallback)
-// ============================================================================
-
 class SoundEngine {
   constructor() {
     this.enabled = true;
@@ -24,7 +20,7 @@ class SoundEngine {
     };
 
     this.cueDefs = {
-      // Foley
+
       step_1:   { path: 'assets/audio/foley/foley_step_1.mp3',   bus: 'foley', vol: 0.48, jitter: 0.035 },
       step_2:   { path: 'assets/audio/foley/foley_step_2.mp3',   bus: 'foley', vol: 0.48, jitter: 0.035 },
       bump:     { path: 'assets/audio/foley/foley_bump.mp3',     bus: 'foley', vol: 0.88, jitter: 0.03 },
@@ -35,7 +31,6 @@ class SoundEngine {
       fountain: { path: 'assets/audio/foley/foley_fountain.mp3', bus: 'foley', vol: 0.92, jitter: 0.02 },
       coin:     { path: 'assets/audio/foley/foley_coin.mp3',     bus: 'foley', vol: 0.92, jitter: 0.04 },
 
-      // SFX
       slash:    { path: 'assets/audio/sfx/sfx_slash.mp3',        bus: 'sfx',   vol: 0.92, jitter: 0.04 },
       crit:     { path: 'assets/audio/sfx/sfx_crit.mp3',         bus: 'sfx',   vol: 1.00, jitter: 0.03 },
       hit:      { path: 'assets/audio/sfx/sfx_hit.mp3',          bus: 'sfx',   vol: 0.90, jitter: 0.05 },
@@ -47,16 +42,16 @@ class SoundEngine {
       click:    { path: 'assets/audio/sfx/sfx_click.mp3',        bus: 'sfx',   vol: 0.68, jitter: 0.03 }
     };
 
-    this.buffers = new Map();       // path -> { buffer, trimStart, trimEnd }
+    this.buffers = new Map();
     this.loadingPromises = new Map();
-    this.htmlPools = new Map();     // path -> { idx, voices: HTMLAudioElement[] }
-    this.htmlBgmEls = new Map();    // mode -> HTMLAudioElement
+    this.htmlPools = new Map();
+    this.htmlBgmEls = new Map();
 
     this.bgmMode = null;
     this.desiredBgmMode = 'town';
     this.bgmReqId = 0;
-    this.activeBgmNode = null;      // { mode, src, gain }
-    this.activeHtmlBgm = null;      // { mode, el }
+    this.activeBgmNode = null;
+    this.activeHtmlBgm = null;
     this.htmlFadeTimers = new Set();
     this.duckTimer = null;
 
@@ -79,7 +74,6 @@ class SoundEngine {
       window.addEventListener(ev, unlockHandler, { passive: true });
     });
 
-    // Kick off non-blocking preload right away
     if (typeof window !== 'undefined') {
       if (document.readyState === 'loading') {
         window.addEventListener('DOMContentLoaded', () => this.preloadAssets(), { once: true });
@@ -247,7 +241,7 @@ class SoundEngine {
       })
       .catch((err) => {
         this.loadingPromises.delete(path);
-        // Automatic graceful fallback if fetch is blocked by CORS / local file security
+
         if (!this.buffers.size) {
           this.switchToHtmlFallback();
         }
@@ -366,7 +360,6 @@ class SoundEngine {
     const def = this.cueDefs[cueKey] || this.cueDefs.click;
     if (!def) return;
 
-    // Prevent exact same cue from double-firing within 28ms
     const nowMs = performance.now();
     const prevMs = this.lastPlayedAt.get(name) || 0;
     if (nowMs - prevMs < 28) return;
@@ -392,7 +385,6 @@ class SoundEngine {
       return;
     }
 
-    // If context is still unlocking or buffer is mid-flight, trigger load & play immediately when ready (within 250ms)
     const reqTime = performance.now();
     this.loadBuffer(def.path, false)
       .then((entry) => {
@@ -500,7 +492,7 @@ class SoundEngine {
           if (!this.enabled || reqId !== this.bgmReqId) return;
           if (!this.ctx) return;
           if (this.ctx.state === 'suspended') {
-            // Will auto-start via onUnlocked() on first user gesture
+
             return;
           }
           this.startWebAudioBGM(resolvedMode, entry, track.vol);
@@ -601,7 +593,7 @@ class SoundEngine {
         }, 50);
         this.htmlFadeTimers.add(fadeInId);
       }).catch(() => {
-        // Autoplay blocked until first user gesture; onUnlocked() will retry
+
       });
     }
   }

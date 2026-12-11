@@ -1,7 +1,3 @@
-// ============================================================================
-// DUNGEON OF SWORD & MAGIC RPG - Complete RPG Database v1.1.0 (Floors B1F-B6F)
-// ============================================================================
-
 window.GAME_DATA = {
   races: {
     human:    { id: 'human',    name: 'มนุษย์ (Human)',      stats: { str: 9,  int: 9,  pie: 9,  vit: 9,  agi: 9,  luk: 9  }, desc: 'สมดุลทุกค่าสถานะ ปรับเปลี่ยนสายอาชีพและควบอาชีพได้ยืดหยุ่น' },
@@ -150,7 +146,7 @@ window.GAME_DATA = {
   },
 
   items: {
-    // --- Weapons (Tagged with weaponCat, twoHanded, isBow, identifyTier, setId, & Slayer Bonuses) ---
+
     short_sword:    { id: 'short_sword',    name: 'ดาบสั้นเหล็ก (Short Sword)',          unidName: '?ดาบสั้นเก่า',       type: 'weapon', slot: 'weapon', weaponCat: 'sword',   twoHanded: false, identifyTier: 1, atk: 6,  hit: 2, range: 'short', price: 45,   classes: ['fighter','thief','samurai','lord','ninja'], desc: 'ดาบสั้นพื้นฐานคล่องตัว สวมคู่กับโล่ได้' },
     long_sword:     { id: 'long_sword',     name: 'ดาบยาวอัศวิน (Long Sword)',           unidName: '?ดาบใบกว้าง',       type: 'weapon', slot: 'weapon', weaponCat: 'sword',   twoHanded: false, identifyTier: 1, setId: 'set_dawn_vanguard', atk: 11, hit: 3, range: 'short', price: 165,  classes: ['fighter','samurai','lord'], desc: 'ดาบมาตรฐานของกองอัศวินรุ่งอรุณ สมดุลทั้งรุกและรับ' },
     mace_blessed:   { id: 'mace_blessed',   name: 'ค้อนศึกนักบวช (Anointed Mace)',       unidName: '?ค้อนเหล็กหนัก',     type: 'weapon', slot: 'weapon', weaponCat: 'mace',    twoHanded: false, identifyTier: 1, vsUndead: 1.25, atk: 9,  hit: 3, range: 'short', price: 145,  classes: ['fighter','priest','lord','bishop'], desc: 'ค้อนลงอาคมศักดิ์สิทธิ์ สร้างความเสียหายต่อผีดิบ +25%' },
@@ -173,7 +169,6 @@ window.GAME_DATA = {
     muramasa:       { id: 'muramasa',       name: 'ดาบเทพมุรามาสะ (Muramasa Blade)',     unidName: '?ดาบโบราณไร้สนิม',  type: 'weapon', slot: 'weapon', weaponCat: 'katana',  twoHanded: false, identifyTier: 5, setId: 'set_sovereign_legend', vsDemon: 1.30, atk: 39, hit: 11, crit: 25, range: 'short', price: 5800, classes: ['fighter','samurai','lord','ninja'], desc: 'สุดยอดคาตานะในตำนาน สังหารปีศาจแรงขึ้น +30% และคริติคอลเฉียบขาด!' },
     cursed_blade:   { id: 'cursed_blade',   name: 'ดาบต้องสาปสีชาด (Cursed Sword)',      unidName: '?ดาบรูนสีชาด',      type: 'weapon', slot: 'weapon', weaponCat: 'sword',   twoHanded: false, identifyTier: 2, atk: 4,  hit: -4, ac: -3, cursed: true, range: 'short', price: 50, classes: ['fighter','thief','samurai','lord','ninja'], desc: 'ต้องสาป! ลดป้องกันและถอดไม่ได้จนกว่าจะล้างคำสาปที่วิหาร!' },
 
-    // --- Luxury Rare Armory Stock & Monster Rare Drops ---
     valdor_master_greatsword: {
       id: 'valdor_master_greatsword', name: 'ดาบใหญ่ราชสีห์เพลิง (Valdor\'s Lionheart Greatsword)', unidName: '?ดาบใหญ่ตราพยัคฆ์', icon: 'assets/items/flame_blade.png',
       type: 'weapon', slot: 'weapon', weaponCat: 'sword', twoHanded: true, identifyTier: 4, isRare: true, vsBeast: 1.30, vsConstruct: 1.25, partBreakBonus: 25,
@@ -187,7 +182,6 @@ window.GAME_DATA = {
       desc: '[ธนูแรร์สองมือ] มหาธนูดาราที่ยิงทะลวงเกล็ดมังกรและปีศาจ +25% จากแถวหลัง!'
     },
 
-    // --- Post-Game B6F Ultimate Weapon ---
     eternal_abyss_blade: {
       id: 'eternal_abyss_blade', name: 'มหาศาสตราผ่าอนันตกาล (Eternal Abyss Blade)', unidName: '?ดาบสุญญตาประกายดารา', icon: 'assets/items/eternal_abyss_blade.png',
       type: 'weapon', slot: 'weapon', weaponCat: 'sword', twoHanded: true, identifyTier: 5, isRare: true, setId: 'set_sovereign_legend',
@@ -197,7 +191,6 @@ window.GAME_DATA = {
       desc: '[มหาศาสตราลับสองมือ] ดาบสุญญตาเหนือมิติจากก้นบึ้งชั้น B6F โจมตีถึงทุกแถวและสะบั้นทุกเผ่าพันธุ์อเวจี!'
     },
 
-    // --- Armors ---
     cloth_robe:      { id: 'cloth_robe',      name: 'เสื้อคลุมฝึกหัด (Apprentice Robe)',   unidName: '?ผ้าคลุมเก่า',         type: 'armor', slot: 'armor', identifyTier: 1, ac: 1, price: 35,   classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'] },
     leather_armor:   { id: 'leather_armor',   name: 'เกราะหนังตอกหมุด (Cuirass Leather)',  unidName: '?เกราะหนังดำ',       type: 'armor', slot: 'armor', identifyTier: 1, ac: 3, price: 95,   classes: ['fighter','priest','thief','samurai','lord','bishop','ninja'] },
     chain_mail:      { id: 'chain_mail',      name: 'เกราะโซ่ถัก (Chain Mail)',             unidName: '?เกราะโซ่เหล็ก',      type: 'armor', slot: 'armor', identifyTier: 1, ac: 5, price: 240,  classes: ['fighter','priest','samurai','lord'] },
@@ -214,7 +207,6 @@ window.GAME_DATA = {
       desc: '[เกราะแรร์] เกราะเกียรติยศชั้นสูงสุดของคลังวาลดอร์ ป้องกันเหนือชั้นและฟื้นเลือดต่อเนื่อง'
     },
 
-    // --- Shields & Off-hand Grimoires ---
     buckler:         { id: 'buckler',         name: 'โล่กลมขนาดเล็ก (Small Shield)',       unidName: '?โล่ไม้กลม',          type: 'shield', slot: 'shield', identifyTier: 1, ac: 2, price: 65,   classes: ['fighter','priest','thief','samurai','lord','bishop'] },
     spell_tome:      { id: 'spell_tome',      name: 'คัมภีร์มนตรา (Grimoire Focus)',       unidName: '?สมุดปกหนังดำ',      type: 'shield', slot: 'shield', identifyTier: 2, ac: 1, intBonus: 2, pieBonus: 2, price: 280,  classes: ['mage','priest','bishop'] },
     heater_shield:   { id: 'heater_shield',   name: 'โล่อัศวินเหล็ก (Kite Shield +1)',      unidName: '?โล่ตราเหยี่ยว',     type: 'shield', slot: 'shield', identifyTier: 2, setId: 'set_dawn_vanguard', ac: 4, price: 300,  classes: ['fighter','priest','lord'] },
@@ -222,7 +214,6 @@ window.GAME_DATA = {
     aegis_shield:    { id: 'aegis_shield',    name: 'โล่เทพพิทักษ์ (Aegis Shield +3)',      unidName: '?โล่ทองคำโบราณ',     type: 'shield', slot: 'shield', identifyTier: 4, setId: 'set_sovereign_legend', ac: 7, regen: 1, price: 1650, classes: ['fighter','priest','lord'] },
     astral_grimoire: { id: 'astral_grimoire', name: 'คัมภีร์ดารานิรันดร์ (Codex of Stars)', unidName: '?คัมภีร์ขอบทองคำขาว', type: 'shield', slot: 'shield', identifyTier: 4, setId: 'set_astral_archmage', ac: 3, intBonus: 4, pieBonus: 4, price: 1750, classes: ['mage','priest','bishop'], desc: 'คัมภีร์โบราณที่ยกระดับทั้งเวทโจมตีและเวทเยียวยา!' },
 
-    // --- Relics ---
     luck_charm:      { id: 'luck_charm',      name: 'แหวนโจรเงา (Thief Ring)',             unidName: '?แหวนเงินสลักลาย',   type: 'relic', slot: 'relic', identifyTier: 2, ac: 1, agiBonus: 2, lukBonus: 3, price: 260,  classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'] },
     vanguard_signet: { id: 'vanguard_signet', name: 'แหวนตราอัศวินรุ่งอรุณ (Vanguard Signet)', unidName: '?แหวนตราสิงโต',   type: 'relic', slot: 'relic', identifyTier: 2, setId: 'set_dawn_vanguard', ac: 2, strBonus: 2, vitBonus: 2, price: 480,  classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'], desc: 'ของที่ระลึกจากเซอร์โรแลนด์ เสริมความแกร่งและป้องกัน' },
     amulet_ward:     { id: 'amulet_ward',     name: 'จี้หยกคุ้มภัย (Ward Amulet)',          unidName: '?จี้หยกสีมรกต',      type: 'relic', slot: 'relic', identifyTier: 3, ac: 3, vitBonus: 3, price: 620,  classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'] },
@@ -235,7 +226,6 @@ window.GAME_DATA = {
     },
     cursed_ring:     { id: 'cursed_ring',     name: 'แหวนคำสาปมืด (Ring of Despair)',      unidName: '?แหวนนิลดำ',         type: 'relic', slot: 'relic', identifyTier: 2, ac: -3, cursed: true, price: 20, classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'] },
 
-    // --- Consumables ---
     potion_hp:        { id: 'potion_hp',        name: 'ยาฟื้นพลัง (Healing Potion)',         type: 'consumable', effect: 'heal',         power: 35,  price: 30,  desc: 'ฟื้นฟูพลังชีวิต 35 HP ให้สมาชิก 1 คน' },
     hi_potion:        { id: 'hi_potion',        name: 'ยาฟื้นพลังชั้นสูง (High Potion)',       type: 'consumable', effect: 'heal',         power: 90,  price: 85,  desc: 'ฟื้นฟูพลังชีวิต 90 HP ให้สมาชิก 1 คน' },
     mega_potion:      { id: 'mega_potion',      name: 'น้ำทิพย์สุริยัน (Solar Elixir)',       type: 'consumable', effect: 'heal',         power: 200, price: 210, desc: 'ฟื้นฟูพลังชีวิต 200 HP ให้สมาชิก 1 คน' },
@@ -249,7 +239,6 @@ window.GAME_DATA = {
     purifying_salts:  { id: 'purifying_salts',  name: 'เกลือศักดิ์สิทธิ์ชำระเงา (Purifying Salts)', icon: 'assets/items/smelling_salt.png', type: 'consumable', effect: 'purify', power: 28, price: 90, desc: 'สลายไอหมอกแห่งห้วงเหวที่เกาะกุมปาร์ตี้ลง -28%' },
     purifying_elixir: { id: 'purifying_elixir', name: 'น้ำทิพย์ดาราชำระอเวจี (Starlight Purifier)', icon: 'assets/items/royal_ether.png', type: 'consumable', effect: 'purify_party', power: 65, healPower: 45, price: 260, desc: 'ชำระไอหมอกแห่งห้วงเหว -65% พร้อมฟื้นฟู +45 HP ให้ทั้งปาร์ตี้!' },
 
-    // --- Keys ---
     bronze_key:       { id: 'bronze_key',       name: 'กุญแจสัมฤทธิ์ผู้พิทักษ์ (Bronze Crypt Key)',    type: 'key', price: 0, desc: 'ปลดล็อกจากแท่นคบเพลิงรุ่งอรุณ ใช้ไขประตูห้องบอสชั้น B1F' },
     silver_key:       { id: 'silver_key',       name: 'กุญแจเงินจอมเวท (Silver Sanctum Key)',         type: 'key', price: 0, desc: 'ปลดล็อกจากแท่นผลึกสามธาตุ ใช้ไขประตูห้องบัลลังก์ชั้น B2F' },
     runeforge_key:    { id: 'runeforge_key',    name: 'กุญแจเหล็กไหลรูน (Runeforge Seal Key)',        type: 'key', price: 0, desc: 'ปลดล็อกจากกลไกวาล์วเตาหลอม ใช้ไขประตูโถงดูร์กานชั้น B3F' },
@@ -258,7 +247,6 @@ window.GAME_DATA = {
     void_key:         { id: 'void_key',         name: 'กุญแจสุญญตาอนันตกาล (Eternal Void Key)',        icon: 'assets/items/abyssal_sigil.png', type: 'key', price: 0, desc: 'กุญแจดารามืดจากแท่นปริศนาดาราดับ ใช้เปิดห้องมหาบอสลับชั้น B6F!' },
     sovereign_crest:  { id: 'sovereign_crest',  name: 'ตราศักดิ์สิทธิ์แห่งดาบและมนตรา (Crest of Sword & Magic)', type: 'key', price: 0, desc: 'มหาสมบัติศักดิ์สิทธิ์สูงสุดแห่งอาณาจักรที่ชิงคืนจากมังกรเงามาลาคอร์สำเร็จ!' },
 
-    // --- Side Quest & Achievement Exclusive Rare Equipment ---
     sunleaf_pendant:  { id: 'sunleaf_pendant',  name: 'จี้พฤกษาอรุณ (Sunleaf Charm)',              unidName: '?จี้สมุนไพรถักเงิน', type: 'relic',  slot: 'relic',  identifyTier: 2, isRare: true, ac: 2, pieBonus: 2, regen: 1, price: 320, classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'], desc: 'เครื่องรางถักมือจากหนูน้อยเอลิน่า อบอุ่นด้วยคำอธิษฐาน ฟื้นฟู HP +1 ทุกก้าวเดิน' },
     starfall_claymore:{ id: 'starfall_claymore',name: 'ดาบดาราหลอมอัสนี (Starforged Rare Blade)', unidName: '?ดาบเหล็กดารา',      type: 'weapon', slot: 'weapon', weaponCat: 'sword', twoHanded: true, identifyTier: 4, isRare: true, setId: 'set_runeforge_titan', vsConstruct: 1.30, atk: 31, hit: 9, crit: 16, strBonus: 2, agiBonus: 1, range: 'short', price: 1950, classes: ['fighter','samurai','lord'], desc: '[ดาบใหญ่สองมือแรร์] ตีจากแร่อุกกาบาตดาราและแก่นเพลิงโกเลม คมกริบและผ่าเกราะรุนแรง!' },
     crimson_fang_bow: { id: 'crimson_fang_bow', name: 'คันศรเขี้ยวจันทรา (Moonfang Rare Bow)',     unidName: '?คันศรเอ็นอสูร',     type: 'weapon', slot: 'weapon', weaponCat: 'bow',   twoHanded: true, isBow: true, identifyTier: 4, isRare: true, setId: 'set_crimson_eclipse', vsDemon: 1.30, vsBeast: 1.30, atk: 33, hit: 10, crit: 19, agiBonus: 2, range: 'long', price: 2450, classes: ['fighter','thief','samurai','ninja'], desc: '[ธนูแรร์สองมือ] ขึ้นสายด้วยเอ็นคิเมร่าผสานผลึกแสงจันทร์ สังหารปีศาจและอสูร +30% จากแถวหลัง!' },
@@ -266,7 +254,6 @@ window.GAME_DATA = {
     medal_of_valor:   { id: 'medal_of_valor',   name: 'เหรียญตราผู้พิทักษ์อัลเดนการ์ด (Bastion Valor Medal)', unidName: '?เหรียญตราทองเหลือง', type: 'relic', slot: 'relic', identifyTier: 3, isRare: true, ac: 3, strBonus: 2, agiBonus: 2, lukBonus: 2, price: 1200, classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'], desc: 'เหรียญเกียรติยศมอบแก่ผู้กล้าที่ปราบอสูรครบ 100 ตน เสริมพลังรบและโชคชะตา' },
     crown_of_mastery: { id: 'crown_of_mastery', name: 'ตราปราชญ์พิชิตเขาวงกต (Grandmaster Emblem)', unidName: '?ตราดาราทองคำขาว', type: 'relic', slot: 'relic', identifyTier: 5, isRare: true, ac: 5, strBonus: 3, intBonus: 3, pieBonus: 3, lukBonus: 3, regen: 2, price: 4500, classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'], desc: 'สุดยอดเครื่องรางเกียรติยศสำหรับตำนานผู้พิชิตความสำเร็จแห่งปราการดาบและมนตรา!' },
 
-    // --- Side Quest Key Materials ---
     dawn_dew_herb:       { id: 'dawn_dew_herb',       name: 'หญ้าหยาดอรุณเรืองแสง (Dawn Dewgrass)',         type: 'quest', price: 0, desc: 'สมุนไพรศักดิ์สิทธิ์จากซอกหินชื้นใกล้น้ำพุ B1F ใช้ต้มยารักษาพิษไออเวจีให้หนูน้อยเอลิน่า' },
     vanguard_tag:        { id: 'vanguard_tag',        name: 'ป้ายโลหะกองลาดตระเวน (Vanguard Insignia)',     type: 'quest', price: 0, desc: 'ป้ายจารึกชื่อทหารหน่วยลาดตระเวนที่ 3 ผู้สละชีพในชั้น B1F เพื่อนำกลับคืนสู่ครอบครัว' },
     arcane_ledger:       { id: 'arcane_ledger',       name: 'สมุดรหัสคลังเวทหลวง (Royal Arcane Ledger)',     type: 'quest', price: 0, desc: 'สมุดบัญชีรหัสผนึกมานาสำรองของเมืองที่ถูกจอมเวทมนตร์ดำขโมยไปซ่อนในเขตมืดชั้น B2F' },
@@ -277,7 +264,6 @@ window.GAME_DATA = {
     lunar_shard:         { id: 'lunar_shard',         name: 'ผลึกแสงจันทร์บริสุทธิ์ (Pure Lunar Prism)',     type: 'quest', price: 0, desc: 'ผลึกเงินบริสุทธิ์ในโถงวิหารชั้น B4F ช่วยนำวิถีลูกธนูให้ทะลวงความมืด' },
     obsidian_wyrm_scale: { id: 'obsidian_wyrm_scale', name: 'เกล็ดไวเวิร์นออบซิเดียน (Obsidian Scale)',      type: 'quest', price: 0, desc: 'เกล็ดมังกรดำแข็งแกร่งจากชั้น B5F ใช้ถักทอเสื้อคลุมป้องกันเพลิงอเวจี' },
 
-    // --- Monster Part-Break Materials ---
     part_obsidian_plate:  { id: 'part_obsidian_plate',  name: 'เศษเกราะออบซิเดียน (Obsidian Plate Shard)',   icon: 'assets/items/plate_mail.png',          type: 'quest', isMonsterPart: true, price: 0, desc: 'ชิ้นส่วนเกราะทมิฬจากการทำลายเกราะอัศวินออบซิเดียนและโครงกระดูกเกราะดำ ใช้หลอมที่โรงหลอมอสูร' },
     part_lich_phylactery: { id: 'part_lich_phylactery', name: 'เสี้ยวผลึกวิญญาณมรกต (Emerald Soul Shard)',   icon: 'assets/items/lunar_shard.png',         type: 'quest', isMonsterPart: true, price: 0, desc: 'เสี้ยวภาชนะวิญญาณจากการทำลายจุดอ่อนจอมเวทมอร์วาธ แวมไพร์ขุนนาง และอสูรกรดใส' },
     part_troll_marrow:    { id: 'part_troll_marrow',    name: 'ไขกระดูกอสูรคลั่ง (Berserker Marrow)',        icon: 'assets/items/widow_venom_sac.png',     type: 'quest', isMonsterPart: true, price: 0, desc: 'แก่นพลังฟื้นฟูจากการทำลายจุดอ่อนออร์คเกราะเหล็ก โอเกอร์ มิโนทอร์ และโทรลล์โลหิตคลั่ง' },
@@ -285,19 +271,17 @@ window.GAME_DATA = {
     part_crimson_fang:    { id: 'part_crimson_fang',    name: 'เขี้ยวโลหิตจันทราคราส (Crimson Eclipse Fang)', icon: 'assets/items/chimera_sinew.png',       type: 'quest', isMonsterPart: true, price: 0, desc: 'เขี้ยวอาบพลังจันทราสีเลือดจากการทำลายจุดอ่อนอัครทูตเวลิสและคิเมร่าสามเศียร' },
     part_malakor_horn:    { id: 'part_malakor_horn',    name: 'เขาจักรพรรดิมังกรเงา (Malakor Sovereign Horn)', icon: 'assets/items/obsidian_wyrm_scale.png', type: 'quest', isMonsterPart: true, price: 0, desc: 'สุดยอดวัตถุดิบระดับตำนานจากการทำลายจุดอ่อนมังกรเงามาลาคอร์ ไวเวิร์น และราชันย์อเวจี' },
 
-    // --- Monster Forge Exclusive Equipment ---
     dreadknight_cleaver:  { id: 'dreadknight_cleaver',  name: 'ดาบยักษ์ผ่าเกราะออบซิเดียน (Dreadknight Cleaver)', unidName: '?ดาบใหญ่เหล็กทมิฬ', icon: 'assets/items/long_sword.png', isForged: true, type: 'weapon', slot: 'weapon', weaponCat: 'sword', twoHanded: true, identifyTier: 2, atk: 23, hit: 6, crit: 12, strBonus: 2, partBreakBonus: 30, range: 'short', price: 780, classes: ['fighter','samurai','lord'], desc: '[ศาสตราโรงหลอม • สองมือ] ตีจากเศษเกราะออบซิเดียน ทำลายเกราะชิ้นส่วนอสูรแรงขึ้น +30%!' },
     morvath_soul_wand:    { id: 'morvath_soul_wand',    name: 'คฑาวิญญาณมรกตมอร์วาธ (Morvath Soul Wand)', unidName: '?คฑาผลึกมรกต', icon: 'assets/items/archmage_staff.png', isForged: true, type: 'weapon', slot: 'weapon', weaponCat: 'staff', twoHanded: false, identifyTier: 3, setId: 'set_astral_archmage', atk: 16, hit: 6, intBonus: 5, pieBonus: 3, regen: 1, range: 'long', price: 1250, classes: ['mage','priest','bishop'], desc: '[ศาสตราโรงหลอม] ผสานเสี้ยววิญญาณมอร์วาธ เร่งพลังเวททั้งสองสายและฟื้นฟู HP ทุกก้าว' },
     trollblood_aegis:     { id: 'trollblood_aegis',     name: 'โล่ปราการโลหิตอสูร (Trollblood Bulwark)', unidName: '?โล่กระดูกหุ้มเหล็ก', icon: 'assets/items/dwarven_aegis.png', isForged: true, type: 'shield', slot: 'shield', identifyTier: 3, ac: 6, vitBonus: 3, regen: 2, price: 1400, classes: ['fighter','priest','samurai','lord'], desc: '[ศาสตราโรงหลอม] หล่อเลี้ยงด้วยไขกระดูกโทรลล์ ฟื้นฟู HP +2 ทุกก้าวและเสริมความอึดสูงสุด!' },
     durgan_magma_mail:    { id: 'durgan_magma_mail',    name: 'เกราะศึกแมกม่าดูร์กาน (Durgan Magma Plate)', unidName: '?เกราะเพลิงเหล็กไหล', icon: 'assets/items/runeforge_plate.png', isForged: true, type: 'armor', slot: 'armor', identifyTier: 4, setId: 'set_runeforge_titan', ac: 10, strBonus: 2, vitBonus: 3, regen: 1, price: 2300, classes: ['fighter','samurai','lord','priest'], desc: '[ศาสตราโรงหลอม] เกราะเหล็กไหลชุบแก่นแมกม่า แข็งแกร่งดั่งป้อมปราการเดินได้!' },
     crimson_eclipse_ring: { id: 'crimson_eclipse_ring', name: 'แหวนเขี้ยวจันทราคราส (Crimson Eclipse Signet)', unidName: '?แหวนเขี้ยวทับทิม', icon: 'assets/items/vanguard_signet.png', isForged: true, type: 'relic', slot: 'relic', identifyTier: 4, setId: 'set_crimson_eclipse', ac: 3, strBonus: 2, intBonus: 2, agiBonus: 3, crit: 12, price: 2550, classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'], desc: '[ศาสตราโรงหลอม] แหวนเขี้ยวอสูรจันทรา เร่งความเร็ว อัตราคริติคอล และพลังรบทุกด้าน!' },
     malakor_abyss_blade:  { id: 'malakor_abyss_blade',  name: 'มหาดาบราชันย์มังกรอเวจี (Malakor Abyssal Sovereign)', unidName: '?มหาดาบเขามังกรดำ', icon: 'assets/items/muramasa.png', isForged: true, type: 'weapon', slot: 'weapon', weaponCat: 'sword', twoHanded: true, identifyTier: 5, setId: 'set_sovereign_legend', vsDragon: 1.35, vsDemon: 1.25, atk: 46, hit: 13, crit: 28, strBonus: 3, agiBonus: 2, regen: 2, partBreakBonus: 35, range: 'long', price: 7400, classes: ['fighter','samurai','lord','ninja'], desc: '[สุดยอดศาสตราโรงหลอม • สองมือ] ตีจากเขามาลาคอร์ ฟาดฟันได้ทุกแถวและบดขยี้มังกร +35%!' },
-    // Boss Rematch Mastery Rare Rewards (Lv.5 & Lv.10)
+
     echo_soul_signet:     { id: 'echo_soul_signet',     name: 'แหวนวิญญาณอเวจี (Abyssal Echo Signet)', unidName: '?แหวนอักขระวิญญาณ', icon: 'assets/items/vanguard_signet.png', isRare: true, type: 'relic', slot: 'relic', identifyTier: 5, ac: 4, strBonus: 3, intBonus: 3, pieBonus: 3, agiBonus: 2, crit: 10, regen: 2, price: 4200, classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'], desc: '[แรร์พิเศษ • วิญญาณบอส Lv.5] แหวนที่กลั่นจากจิตวิญญาณบอสระดับ 5 เสริมพลังรบ คริติคอล และฟื้นฟู HP!' },
     eternal_echo_crown:   { id: 'eternal_echo_crown',   name: 'มงกุฎวิญญาณนิรันดร์ (Eternal Echo Crown)', unidName: '?มงกุฎดาราวิญญาณ', icon: 'assets/items/crown_of_mastery.png', isRare: true, type: 'relic', slot: 'relic', identifyTier: 5, ac: 6, strBonus: 5, intBonus: 5, pieBonus: 5, agiBonus: 4, lukBonus: 4, crit: 18, regen: 4, price: 9600, classes: ['fighter','mage','priest','thief','samurai','lord','bishop','ninja'], desc: '[สุดยอดแรร์ • วิญญาณบอส Lv.10] มงกุฎศักดิ์สิทธิ์จากชัยชนะเหนือวิญญาณบอสระดับสูงสุด 10 ยกระดับทุกสถานะสู่จุดสูงสุด!' }
   },
 
-  // --- Equipment Set Bonuses (5 Sets, 2-Piece & 3-Piece Tiers) ---
   equipmentSets: {
     set_dawn_vanguard: {
       id: 'set_dawn_vanguard',
@@ -351,7 +335,6 @@ window.GAME_DATA = {
     }
   },
 
-  // --- Sub-Skills (Balanced Passive Masteries Unlocked via Level-Up SP) ---
   subSkills: {
     blade_mastery: {
       id: 'blade_mastery', name: 'ชำนาญศาสตรา (Weapon Mastery)', maxRank: 3, costPerRank: 1,
@@ -395,7 +378,6 @@ window.GAME_DATA = {
     }
   },
 
-  // --- Secret Party Combos (Triggered by Formation & Action Synergy in Combat) ---
   secretCombos: [
     {
       id: 'combo_spellblade_storm',
@@ -441,7 +423,6 @@ window.GAME_DATA = {
     }
   ],
 
-  // ---Identify Difficulty Tiers (Cost & Required Bishop Mastery) ---
   identifyTiers: {
     1: { tier: 1, label: 'ระดับ 1 (ทั่วไป)',     shopCost: 45,  bishopBaseChance: 92, minBishopLv: 1 },
     2: { tier: 2, label: 'ระดับ 2 (ลงอาคม)',     shopCost: 110, bishopBaseChance: 78, minBishopLv: 2 },
@@ -450,7 +431,6 @@ window.GAME_DATA = {
     5: { tier: 5, label: 'ระดับ 5 (ตำนานอเวจี)',   shopCost: 850, bishopBaseChance: 38, minBishopLv: 8 }
   },
 
-  // --- Town NPCs (8 Frameless Waist-Up Characters) ---
   townNpcs: {
     commander: {
       id: 'commander',
@@ -795,7 +775,6 @@ window.GAME_DATA = {
     }
   },
 
-  // --- Monsters (Balanced Gold & EXP Curve + Race Tags + Rare Drops + B6F Secret Boss) ---
   monsters: {
     slime: {
       id: 'slime', name: 'สไลม์กรดมรกต (Venomous Slime)', art: 'assets/monsters/slime.png', fallbackArt: 'assets/slime.png',
@@ -1002,7 +981,6 @@ window.GAME_DATA = {
       partBreak: { name: 'เขามังกรเงาบรรพกาล', hp: 360, dropItem: 'part_malakor_horn', dropChance: 1.0, acPenalty: 4, weakenSpecial: 0.55, breakMsg: 'เขาจักรพรรดิมังกรทมิฬหักสะบั้น! ลมหายใจเพลิงอาเคนของมาลาคอร์อ่อนกำลังลง!' }
     },
 
-    // --- Post-Game B6F Secret Ultimate Boss ---
     boss_abyss_archon: {
       id: 'boss_abyss_archon', name: 'มหาบอสลับ B6F: จอมราชันย์เนตรอนันตกาล อาร์คอน (Archon of the Eternal Abyss)', art: 'assets/monsters/boss_abyss_archon.png', fallbackArt: 'assets/monsters/boss_dragon.png',
       raceTag: 'demon', boss: true, hp: 1380, ac: -4, atk: 48, exp: 14000, gold: 9500, undead: false, row: 'front',
@@ -1473,9 +1451,6 @@ window.GAME_DATA = {
     }
   },
 
-  // ==========================================================================
-  // SIDE QUESTS (11 Story-Driven Quests + Bag Capacity Upgrades)
-  // ==========================================================================
   sideQuests: [
     {
       id: 'sq_b1_rats',
@@ -1742,9 +1717,6 @@ window.GAME_DATA = {
     }
   ],
 
-  // ==========================================================================
-  // ACHIEVEMENTS & MILESTONE CHALLENGES (18 Challenges across 5 Categories)
-  // ==========================================================================
   achievements: [
     {
       id: 'ach_kill_25',

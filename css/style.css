@@ -1,5 +1,3 @@
-
-
 :root {
   --bg-deep: #07080c;
   --bg-panel: #11131c;
@@ -46,7 +44,6 @@ body {
   letter-spacing: 0.05em;
 }
 
-/* Top Header */
 #top-bar {
   height: 50px;
   background: linear-gradient(180deg, #1b1f2e 0%, #0e1018 100%);
@@ -144,7 +141,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Main 3-Column Layout */
 #app-grid {
   flex: 1;
   display: grid;
@@ -177,7 +173,6 @@ body {
   align-items: center;
 }
 
-/* Party Roster Left Panel */
 #party-list {
   flex: 1;
   display: flex;
@@ -325,7 +320,6 @@ body {
 .st-DEAD { background: #922b21; color: #fadbd8; }
 .st-ASHES { background: #424949; color: #e5e8e8; }
 
-/* Center Stage */
 #center-panel {
   display: flex;
   flex-direction: column;
@@ -348,7 +342,6 @@ body {
   display: block;
 }
 
-/* Overlays inside Viewport */
 .stage-overlay {
   position: absolute;
   inset: 0;
@@ -360,7 +353,6 @@ body {
   display: flex;
 }
 
-/* Town View */
 #town-overlay {
   background-size: cover;
   background-position: center;
@@ -430,7 +422,6 @@ body {
   color: var(--text-muted);
 }
 
-/* Dungeon HUD Overlay */
 #dungeon-hud {
   position: absolute;
   top: 6px;
@@ -455,7 +446,6 @@ body {
   box-shadow: 0 2px 8px rgba(0,0,0,0.55);
 }
 
-/* Frameless 2.5D Combat Stage & VFX Canvas */
 #combat-overlay {
   position: absolute;
   inset: 0;
@@ -481,7 +471,6 @@ body {
   z-index: 14;
 }
 
-/* Bottom Action Bar */
 #command-deck {
   min-height: 148px;
   max-height: 175px;
@@ -782,7 +771,6 @@ body {
   text-overflow: ellipsis;
 }
 
-/* Right Panel: Minimap & Log */
 #minimap-wrap {
   padding: 10px;
   display: flex;
@@ -834,7 +822,6 @@ body {
 .log-lore { border-color: #5dade2; color: #d6eaf8; }
 .log-sys { border-color: var(--gold-mid); color: #f5e6c4; }
 
-/* Modal System */
 #modal-backdrop {
   position: fixed;
   inset: 0;
@@ -937,7 +924,6 @@ body {
   gap: 10px;
 }
 
-/* Dark-Fantasy RPG Item Icon Frames */
 .item-row-main {
   display: flex;
   align-items: center;
@@ -990,7 +976,6 @@ body {
   vertical-align: middle;
 }
 
-/* Item Inspect Enlarged Popup */
 .item-inspect-layout {
   display: flex;
   gap: 18px;
@@ -1131,13 +1116,11 @@ body {
   80% { transform: translateX(6px); }
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: #0a0c12; }
 ::-webkit-scrollbar-thumb { background: #363e59; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--gold-mid); }
 
-/* Chest Trap Disarm Overlay & UI Tabs */
 #chest-overlay {
   justify-content: center;
   align-items: center;
@@ -1258,9 +1241,6 @@ body {
 #app-grid { grid-template-rows: minmax(0, 1fr); }
 #viewport-container { min-height: 340px; }
 
-/* ==========================================================================
-   Frameless Full-Body 2.5D Monster Stage & Multi-Layer Perspective Shadows
-   ========================================================================== */
 .monster-slot.frameless-enemy {
   position: absolute;
   left: var(--slot-x, 50%);
@@ -1299,7 +1279,6 @@ body {
   animation: monsterHitImpact 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
-/* 1) Floor Shadow Rig: Wide Torchlight Penumbra + Tight Sole Contact Umbra */
 .monster-shadow-rig {
   position: absolute;
   left: var(--shadow-x, 50%);
@@ -1357,7 +1336,6 @@ body {
   animation-delay: var(--idle-delay, 0s);
 }
 
-/* 2) Real Silhouette Perspective Cast Shadow Projected Across Stone Floor */
 .monster-cast-shadow {
   position: absolute;
   inset: 0;
@@ -1381,7 +1359,6 @@ body {
   opacity: 0.36;
 }
 
-/* 3) Target Selection Magic Ground Ring (Zero Rectangular Box!) */
 .monster-target-ring {
   position: absolute;
   left: var(--shadow-x, 50%);
@@ -1411,7 +1388,6 @@ body {
   transform: translate(-50%, 44%) scale(1.08);
 }
 
-/* 4) Frameless Monster Sprite & Ground-Pinned Breathing */
 .monster-sprite-mover {
   position: absolute;
   inset: 0;
@@ -1435,7 +1411,7 @@ body {
   background: transparent !important;
   border: none !important;
   transform-origin: var(--shadow-x, 50%) 97.65%;
-  /* No vertical wall drop-shadow! Only subtle dungeon lighting integration */
+
   filter: contrast(1.03) saturate(1.02) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.38));
 }
 
@@ -1451,19 +1427,16 @@ body {
   filter: brightness(1.07) contrast(1.05) drop-shadow(0 0 12px rgba(255, 115, 80, 0.72)) !important;
 }
 
-/* Grounded monsters keep soles 100% locked at 97.65%, breathing from the torso */
 .monster-slot.is-grounded .monster-art {
   animation: enemyGroundedBreathe 3.4s ease-in-out infinite;
   animation-delay: var(--idle-delay, 0s);
 }
 
-/* Airborne monsters hover smoothly while their floor shadow stays grounded below */
 .monster-slot.is-flying .monster-art {
   animation: enemyAirHover 2.8s ease-in-out infinite;
   animation-delay: var(--idle-delay, 0s);
 }
 
-/* 5) Sleek Compact Floor Nameplate & HP Bar (Never overlaps monster body) */
 .monster-hud-plate {
   position: absolute;
   left: var(--shadow-x, 50%);
@@ -1594,9 +1567,6 @@ body {
   100% { transform: translateX(0); filter: brightness(1); }
 }
 
-/* ==========================================================================
-   5-Floor Expansion: War Council, Story NPCs & Light Rune Puzzle Modals
-   ========================================================================== */
 .town-grid.town-grid-7 {
   grid-template-columns: repeat(12, 1fr);
   gap: 9px;
@@ -1682,7 +1652,6 @@ body {
   line-height: 1.5;
 }
 
-/* Light Puzzle Controls */
 .puzzle-banner {
   display: flex;
   gap: 14px;
@@ -1799,7 +1768,6 @@ body {
   opacity: 0.56;
 }
 
-/* Custom Hero Portraits & Gender Controls (64 Portraits System) */
 .mini-hero-thumb {
   width: 48px;
   height: 48px;
@@ -1920,9 +1888,6 @@ body {
   color: #fce8b2;
 }
 
-/* ==========================================================================
-   SIDE QUESTS & ACHIEVEMENTS UI
-   ========================================================================== */
 .btn-quest-top {
   border-color: #48b884;
   background: linear-gradient(180deg, #1b382c 0%, #10211a 100%);
@@ -2293,9 +2258,6 @@ body {
 .explore-actions-5 .span-2 { grid-column: span 2; }
 .explore-actions-5 .span-3 { grid-column: span 3; }
 
-/* ========================================================================== */
-/* CINEMATIC START TITLE SCREEN & MULTI-SLOT SAVE / AUTO-SAVE UI              */
-/* ========================================================================== */
 #title-screen {
   position: fixed;
   inset: 0;
@@ -2454,7 +2416,6 @@ body {
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
 }
 
-/* 3-Button Ornate Menu Card */
 .title-menu-card {
   width: 100%;
   background: linear-gradient(180deg, rgba(16, 20, 32, 0.88) 0%, rgba(9, 11, 19, 0.94) 100%);
@@ -2564,7 +2525,6 @@ body {
   color: #bfe6ff;
 }
 
-/* Live Save Preview Strip inside Continue Button */
 .tm-save-preview {
   display: flex;
   align-items: center;
@@ -2637,7 +2597,6 @@ body {
   border-radius: 999px;
 }
 
-/* Top Bar Auto-Save Pill */
 .autosave-pill {
   font-size: 0.76rem;
   font-weight: 700;
@@ -2656,7 +2615,6 @@ body {
   box-shadow: 0 0 12px rgba(88, 214, 141, 0.45);
 }
 
-/* Save / Load Slot Manager Cards */
 .save-info-banner {
   display: flex;
   align-items: center;
@@ -2836,9 +2794,6 @@ body {
   .title-menu-btn { padding: 8px 12px; gap: 6px; }
 }
 
-/* ========================================================================== */
-/* TACTICAL DEPTH EXPANSION: TORCH, MIASMA, PART-BREAK, FORGE & MAP ZOOM      */
-/* ========================================================================== */
 .town-btn.forge-btn {
   border-color: #e67e22;
   background: linear-gradient(180deg, rgba(62, 28, 16, 0.95) 0%, rgba(28, 13, 10, 0.97) 100%);
@@ -3022,9 +2977,6 @@ body {
   background: rgba(58, 18, 20, 0.55);
 }
 
-/* ========================================================================== */
-/* RESPONSIVE PARTY PORTRAITS, CENTER EVENT BANNER & ADVENTURE COMPENDIUM     */
-/* ========================================================================== */
 @media (max-height: 860px) {
   #party-list {
     gap: 4px;
@@ -3133,7 +3085,6 @@ body {
   line-height: 1.35;
 }
 
-/* Compendium (Bestiary & Item Codex) */
 .compendium-summary-bar {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3243,12 +3194,6 @@ body {
   line-height: 1.35;
 }
 
-/* ========================================================================== */
-/* v1.1.0 EXPANSION: DARK FANTASY SVG ICONS, SPLASH TITLE, ENDING,            */
-/* FRAMELESS TOWN NPCS, PARTY STATUS AURAS, PORTRAIT PICKER & DEEP SYSTEMS    */
-/* ========================================================================== */
-
-/* Dark Fantasy Crisp Vector Icons */
 .df-svg {
   width: 1.08em;
   height: 1.08em;
@@ -3292,7 +3237,6 @@ body {
   color: var(--gold-bright);
 }
 
-/* Map Legend Crisp Color Markers */
 .map-legend span {
   display: inline-flex;
   align-items: center;
@@ -3314,7 +3258,6 @@ body {
 .leg-echo  { background: #ffeaa7; border-radius: 50%; }
 .leg-boss  { background: #e74c3c; }
 
-/* Title Screen: Splash-First Mode (Bright Full Art -> Click to Reveal Menu) */
 #title-screen.splash-mode {
   cursor: pointer;
 }
@@ -3387,7 +3330,6 @@ body {
   50%      { box-shadow: 0 12px 38px rgba(0, 0, 0, 0.9), 0 0 34px rgba(245, 215, 130, 0.62); }
 }
 
-/* Ironman Toggle Strip on Title Screen */
 .title-ironman-strip {
   padding: 8px 12px;
   border-radius: 8px;
@@ -3461,7 +3403,6 @@ body {
   color: #ffe3e0;
 }
 
-/* Left-Column Party Card Status Tints & Buff/Debuff Auras */
 .party-card.status-card-POISON {
   background: linear-gradient(90deg, rgba(64, 24, 82, 0.72) 0%, #191526 100%);
   border-color: #8e44ad;
@@ -3542,7 +3483,6 @@ body {
   font-weight: 700;
 }
 
-/* Frameless Waist-Up Town NPC Stage (8 Locations) */
 .town-npc-stage {
   display: flex;
   align-items: flex-end;
@@ -3628,7 +3568,6 @@ body {
   border-radius: 0 7px 7px 0;
 }
 
-/* Floating Portrait Target Picker Popup & Hero Strip */
 #ally-picker-backdrop {
   position: fixed;
   inset: 0;
@@ -3855,7 +3794,6 @@ body {
   white-space: nowrap;
 }
 
-/* Persistent Banner Dismiss Hint */
 #dungeon-event-banner {
   pointer-events: auto;
   cursor: pointer;
@@ -3866,7 +3804,6 @@ body {
   margin-top: 2px;
 }
 
-/* Sub-Skills, Dual Class, Equipment Sets, Chest 3-Tier & Identify 5-Tier */
 .subskill-card {
   background: linear-gradient(180deg, #161b2c 0%, #0f1320 100%);
   border: 1px solid #2c3652;
@@ -3939,7 +3876,6 @@ body {
   color: #f5eef8;
 }
 
-/* Full-Screen Cinematic Ending Screen */
 #ending-screen {
   position: fixed;
   inset: 0;
@@ -4026,9 +3962,6 @@ body {
   line-height: 1.6;
 }
 
-/* ========================================================================== */
-/* HERO EQUIP DETAIL CHIPS & FIELD ACTION LIGHT FX                            */
-/* ========================================================================== */
 .equip-slot {
   align-items: flex-start;
   gap: 10px;
@@ -4139,9 +4072,6 @@ body {
 .fx-glow-cure  { --fx-glow-color: rgba(118, 215, 196, 0.88); --fx-glow-soft: rgba(118, 215, 196, 0.34); animation: heroCardFxGlow 0.95s ease; }
 .fx-glow-light { --fx-glow-color: rgba(255, 209, 102, 0.88); --fx-glow-soft: rgba(255, 209, 102, 0.34); animation: heroCardFxGlow 0.95s ease; }
 
-/* ==========================================================================
-   OPTIONS / SYSTEM MENU MODAL
-   ========================================================================== */
 .options-modal-wrap {
   display: flex;
   flex-direction: column;
@@ -4272,7 +4202,6 @@ body {
   border-color: rgba(231, 76, 60, 0.5);
 }
 
-/* Inventory Sort Toolbar & Soft Category Frames */
 .bag-toolbar {
   display: flex;
   align-items: center;
@@ -4330,7 +4259,6 @@ body {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-/* Soft pastel-muted category borders (easy to scan, never garish) */
 .list-row.bag-item-row.item-cat-consumable {
   border-color: rgba(124, 208, 166, 0.28);
   border-left-color: rgba(124, 208, 166, 0.62);
@@ -4439,7 +4367,6 @@ body {
   background: rgba(170, 178, 202, 0.1);
 }
 
-/* Bag Full Reward Prompt Modal */
 .bagfull-banner {
   display: flex;
   flex-direction: column;
@@ -4488,7 +4415,6 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Bag Full Reward Prompt Modal */
 .bagfull-banner {
   display: flex;
   flex-direction: column;
@@ -4537,7 +4463,6 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Inventory Sort Toolbar & Soft Category Frames */
 .bag-toolbar {
   display: flex;
   align-items: center;
@@ -4595,7 +4520,6 @@ body {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-/* Soft pastel-muted category borders (easy to scan, never garish) */
 .list-row.bag-item-row.item-cat-consumable {
   border-color: rgba(124, 208, 166, 0.28);
   border-left-color: rgba(124, 208, 166, 0.62);

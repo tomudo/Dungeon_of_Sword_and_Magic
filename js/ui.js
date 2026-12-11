@@ -1,8 +1,3 @@
-// ============================================================================
-// DUNGEON OF SWORD & MAGIC RPG - Interactive UI, 5-Floor Council, NPCs & Puzzles
-// ============================================================================
-
-// Per-species 2.5D stage scale (% of viewport height) & measured foot-stance shadow anchors
 const MONSTER_STAGE_META = {
   slime:              { h: 45, sx: 50.2, sw: 86, flying: false },
   carrion_rat:        { h: 43, sx: 55.0, sw: 90, flying: false },
@@ -42,7 +37,6 @@ const MONSTER_STAGE_META = {
   boss_abyss_archon:  { h: 78, sx: 40.5, sw: 76, flying: true }
 };
 
-// Crisp Dark Fantasy Vector SVG Icon Set (replaces plain generic emoji in HUD/Town)
 const DARK_FANTASY_SVGS = {
   sword: '<path d="M18.5 3.5L20.5 5.5L10.2 15.8L12.5 18.1L11.1 19.5L8.5 16.9L5.4 20L4 18.6L7.1 15.5L4.5 12.9L5.9 11.5L8.2 13.8L18.5 3.5Z" fill="currentColor"/>',
   shield: '<path d="M12 2.5L19.5 5.6V11.8C19.5 16.4 16.3 20.1 12 21.5C7.7 20.1 4.5 16.4 4.5 11.8V5.6L12 2.5ZM12 5.1L7 7.1V11.7C7 15 9.1 17.8 12 18.9C14.9 17.8 17 15 17 11.7V7.1L12 5.1Z" fill="currentColor"/>',
@@ -424,7 +418,6 @@ class GameUI {
       this.showTitleScreen(false);
     });
 
-    // Title Screen Splash Reveal & Main Menu Actions
     document.getElementById('title-press-prompt')?.addEventListener('click', (e) => {
       e.stopPropagation();
       this.revealTitleMenu();
@@ -688,9 +681,6 @@ class GameUI {
     }
   }
 
-  // ==========================================================================
-  // MASTER UI SYNC
-  // ==========================================================================
   syncUI(state) {
     if (!state) return;
     if (state.mode !== 'combat') this.pendingAction = null;
@@ -710,14 +700,12 @@ class GameUI {
       goldEl.textContent = `💰 ${state.gold.toLocaleString()} G`;
     }
 
-    // Council supply alert badge in Town
     const badgeSlot = document.getElementById('council-badge-slot');
     if (badgeSlot) {
       const unclaimed = this.engine.getUnclaimedCouncilCount();
       badgeSlot.innerHTML = unclaimed > 0 ? `<span class="council-alert-badge" title="เสบียงใหม่ ${unclaimed} รายการ">${unclaimed}</span>` : '';
     }
 
-    // Quest & Achievement alert badges (Town card)
     const qNotif = this.engine.getPendingNotificationCounts();
     const townQuestBadge = document.getElementById('town-quest-badge-slot');
     if (townQuestBadge) {
@@ -1206,9 +1194,6 @@ class GameUI {
     });
   }
 
-  // ==========================================================================
-  // BOTTOM COMMAND DECK
-  // ==========================================================================
   renderCommandDeck(state) {
     this.hideCombatCmdTooltip();
     const deck = document.getElementById('command-deck');
@@ -1650,9 +1635,6 @@ class GameUI {
     box.scrollTop = box.scrollHeight;
   }
 
-  // ==========================================================================
-  // MODAL FRAMEWORK
-  // ==========================================================================
   showModal(title, bodyHtml, onBind = null, refreshFn = null) {
     document.getElementById('modal-title').innerHTML = title;
     const body = document.getElementById('modal-body');
@@ -1950,9 +1932,6 @@ class GameUI {
     });
   }
 
-  // ==========================================================================
-  // COMBAT SPELL & ITEM PICKERS
-  // ==========================================================================
   openCombatSpellModal(heroIdx) {
     const h = this.engine.state.party[heroIdx];
     const c = this.engine.state.combat;
@@ -2053,9 +2032,6 @@ class GameUI {
     });
   }
 
-  // ==========================================================================
-  // HERO CHARACTER SHEET, EQUIPMENT & CLASS CHANGE MODAL
-  // ==========================================================================
   openHeroModal(heroIdx) {
     const render = () => {
       const st = this.engine.state;
@@ -2410,9 +2386,6 @@ class GameUI {
     render();
   }
 
-  // ==========================================================================
-  // INVENTORY & FIELD SPELLS MODALS
-  // ==========================================================================
   openInventoryModal() {
     const render = () => {
       const st = this.engine.state;
@@ -2883,9 +2856,6 @@ class GameUI {
     render();
   }
 
-  // ==========================================================================
-  // WAR COUNCIL (COMMANDER GARETH & STORY CHAPTERS 1-5)
-  // ==========================================================================
   openCouncilModal() {
     const render = () => {
       const st = this.engine.state;
@@ -2943,9 +2913,6 @@ class GameUI {
     render();
   }
 
-  // ==========================================================================
-  // DUNGEON STORY NPC MODAL ('N') & LIGHT RUNE PUZZLE MODAL ('P')
-  // ==========================================================================
   openNpcModal(npcId) {
     let latestReply = null;
     const render = () => {
@@ -3036,7 +3003,6 @@ class GameUI {
       return;
     }
 
-    // Local interactive puzzle state
     let seqPicked = [];
     let dials = ev.initial ? [...ev.initial] : [0, 0, 0];
     let openValves = {};
@@ -3145,7 +3111,7 @@ class GameUI {
       };
 
       this.showModal(ev.title, html, (body) => {
-        // Sequence handlers
+
         body.querySelectorAll('[data-seq-tok]').forEach(b => {
           b.onclick = () => {
             window.AudioSys.sfx('click');
@@ -3171,7 +3137,6 @@ class GameUI {
           render();
         });
 
-        // Dials handlers
         body.querySelectorAll('[data-dial-idx]').forEach(card => {
           card.onclick = () => {
             const i = parseInt(card.getAttribute('data-dial-idx'), 10);
@@ -3187,7 +3152,6 @@ class GameUI {
           else handleWrong('⚠️ กระแสธาตุยังตีรวนกันอยู่! (เบาะแส: 1. ดับไฟคลั่ง → 2. ผ่าผืนน้ำ → 3. เผาเงาพฤกษา)');
         });
 
-        // Valves handlers
         body.querySelectorAll('[data-valve-id]').forEach(btn => {
           btn.onclick = () => {
             const vId = btn.getAttribute('data-valve-id');
@@ -3203,7 +3167,6 @@ class GameUI {
           else handleWrong(`⚠️ แรงดันปัจจุบันอยู่ที่ ${sum} Bar — ต้องปรับเปิด/ปิดวาล์วให้รวมเท่ากับ ${ev.targetSum} Bar พอดี!`);
         });
 
-        // Choice handlers
         body.querySelectorAll('[data-pz-choice]').forEach(btn => {
           btn.onclick = () => {
             const pick = parseInt(btn.getAttribute('data-pz-choice'), 10);
@@ -3216,9 +3179,6 @@ class GameUI {
     render();
   }
 
-  // ==========================================================================
-  // TOWN MODALS: DUNGEON ENTRY (B1F-B5F), TAVERN, INN, SANCTUARY, VALDOR'S ARMORY
-  // ==========================================================================
   openDungeonEntryModal() {
     const st = this.engine.state;
     const b6Unlocked = !!(st.victoryAchieved || st.maxFloorReached >= 6);
@@ -3968,9 +3928,6 @@ class GameUI {
     });
   }
 
-  // ==========================================================================
-  // DUNGEON RIDDLE, VICTORY & HELP MODALS
-  // ==========================================================================
   openRiddleModal(ev) {
     const html = `
       <p style="font-size:0.96rem;color:#f5e6c4;line-height:1.5;">🗿 ${ev.question}</p>
@@ -4008,9 +3965,6 @@ class GameUI {
     });
   }
 
-  // ==========================================================================
-  // SIDE QUESTS & ACHIEVEMENTS MODAL
-  // ==========================================================================
   formatRewardChips(reward) {
     if (!reward) return '';
     const chips = [];
@@ -4479,9 +4433,6 @@ class GameUI {
     this.showModal('📖 คู่มือนักผจญภัยแห่งดาบและมนตรา (Sword & Magic Guide v1.1)', html);
   }
 
-  // ==========================================================================
-  // CINEMATIC START TITLE SCREEN & SAVE / LOAD SLOT MANAGER
-  // ==========================================================================
   openOptionsModal() {
     const isSoundOn = !!window.AudioSys?.enabled;
     const html = `

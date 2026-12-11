@@ -8,12 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1.1.11">
+  <link rel="stylesheet" href="css/style.css?v=1.1.0">
 </head>
 <body>
-  <!-- ==================================================================== -->
-  <!-- CINEMATIC START TITLE SCREEN OVERLAY (SPLASH ART FIRST -> MENU)      -->
-  <!-- ==================================================================== -->
+
   <div id="title-screen" class="active splash-mode" role="region" aria-label="Title Screen">
     <div class="title-bg-art" style="background-image: url('assets/title_bg.png');"></div>
     <div class="title-godrays"></div>
@@ -21,7 +19,7 @@
     <canvas id="title-fx-canvas"></canvas>
 
     <div class="title-center-stage">
-      <!-- Sacred Emblem of Sword & Magic -->
+
       <div class="title-emblem-block">
         <div class="title-crest-wrap" aria-hidden="true">
           <svg class="title-crest-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
@@ -89,14 +87,12 @@
         </div>
       </div>
 
-      <!-- Splash Mode Prompt (Click / Press Any Key to Reveal Menu) -->
       <button type="button" id="title-press-prompt" class="title-press-prompt">
         <span class="tpp-flare">✦</span>
         <span class="tpp-main">คลิกหน้าจอ หรือกดปุ่มใดก็ได้เพื่อเข้าสู่เมนูหลัก</span>
         <span class="tpp-sub title-font">CLICK ANYWHERE OR PRESS ANY KEY TO START</span>
       </button>
 
-      <!-- Main Adventure Menu (Revealed after Splash Click) -->
       <div id="title-menu-wrap" class="title-menu-wrap">
         <div class="title-menu-card">
           <button class="title-menu-btn continue-btn" id="btn-title-continue">
@@ -122,7 +118,6 @@
             </div>
           </button>
 
-          <!-- Ironman Mode Selector Strip -->
           <div class="title-ironman-strip" id="title-ironman-strip">
             <label class="ironman-switch-label" for="chk-title-ironman">
               <input type="checkbox" id="chk-title-ironman">
@@ -146,7 +141,6 @@
           </button>
         </div>
 
-        <!-- Bottom Utility Controls -->
         <div class="title-util-bar">
           <button class="btn title-util-btn" id="btn-title-sound">เสียง: เปิด</button>
           <button class="btn btn-gold title-util-btn" id="btn-title-help">คู่มือเล่น</button>
@@ -156,16 +150,12 @@
     </div>
   </div>
 
-  <!-- ==================================================================== -->
-  <!-- FULL-SCREEN CINEMATIC ENDING & CREDITS OVERLAY                       -->
-  <!-- ==================================================================== -->
   <div id="ending-screen" role="region" aria-label="Ending Screen">
     <div class="ending-bg-art" style="background-image: url('assets/ending_bg.png');"></div>
     <div class="ending-vignette"></div>
     <div class="ending-stage" id="ending-stage-body"></div>
   </div>
 
-  <!-- Top Navigation & Status Bar (Removed redundant castle pill) -->
   <header id="top-bar">
     <div class="brand-box">
       <span class="brand-crest-icon" data-svg-icon="sword"></span>
@@ -182,9 +172,8 @@
     </div>
   </header>
 
-  <!-- Main 3-Column Classic Dungeon Crawler Layout -->
   <main id="app-grid">
-    <!-- Left Column: 6-Character Party Formation -->
+
     <section class="panel" aria-label="Party Roster">
       <div class="panel-header">
         <span class="ph-title-inline"><span data-svg-icon="shield"></span><span>ปาร์ตี้ผู้กล้า (6 ช่อง)</span></span>
@@ -193,18 +182,15 @@
       <div id="party-list"></div>
     </section>
 
-    <!-- Center Column: First-Person 3D Maze Viewport + Overlays + Command Deck -->
     <section class="panel" id="center-panel">
       <div id="viewport-container">
         <canvas id="dungeon-canvas"></canvas>
 
-        <!-- Dungeon Coordinates & Compass HUD -->
         <div id="dungeon-hud" style="display:none;">
           <div class="hud-pill" id="hud-coords">B1F • (1, 1) • ตะวันออก (E)</div>
           <div class="hud-pill" id="hud-tile-hint" style="display:none;"></div>
         </div>
 
-        <!-- Town Citadel Hub Overlay -->
         <div id="town-overlay" class="stage-overlay active" style="background-image: url('assets/town_bg.png');">
           <div class="town-content">
             <div class="town-banner">
@@ -252,26 +238,20 @@
           </div>
         </div>
 
-        <!-- Combat Monster Groups Overlay -->
         <div id="combat-overlay" class="stage-overlay">
           <div class="monster-stage" id="monster-stage"></div>
         </div>
 
-        <!-- Treasure Chest Trap Disarm Overlay -->
         <div id="chest-overlay" class="stage-overlay"></div>
 
-        <!-- Center-Screen Dungeon Event Notification Banner -->
         <div id="dungeon-event-banner" aria-live="polite"></div>
 
-        <!-- Foreground Combat VFX Canvas -->
         <canvas id="vfx-canvas"></canvas>
       </div>
 
-      <!-- Context-Aware Command Deck -->
       <div id="command-deck"></div>
     </section>
 
-    <!-- Right Column: Auto-Map & Color-Coded Adventure Log -->
     <section class="panel" aria-label="Automap and Log">
       <div class="panel-header">
         <span class="ph-title-inline"><span data-svg-icon="compass"></span><span>แผนที่อัตโนมัติ</span></span>
@@ -300,7 +280,6 @@
     </section>
   </main>
 
-  <!-- Universal Modal Dialog -->
   <div id="modal-backdrop">
     <div class="modal-window" role="dialog" aria-modal="true">
       <div class="modal-header">
@@ -311,7 +290,6 @@
     </div>
   </div>
 
-  <!-- Floating Portrait Target Picker Popup (for Items & Spells) -->
   <div id="ally-picker-backdrop">
     <div class="ally-picker-window" role="dialog" aria-modal="true">
       <div class="modal-header">
@@ -322,11 +300,10 @@
     </div>
   </div>
 
-  <!-- Core Game Scripts -->
   <script src="js/audio.js?v=1.1.0"></script>
-  <script src="js/data.js?v=1.1.5"></script>
-  <script src="js/renderer.js?v=1.1.8"></script>
-  <script src="js/engine.js?v=1.1.10"></script>
-  <script src="js/ui.js?v=1.1.17"></script>
+  <script src="js/data.js?v=1.1.0"></script>
+  <script src="js/renderer.js?v=1.1.0"></script>
+  <script src="js/engine.js?v=1.1.0"></script>
+  <script src="js/ui.js?v=1.1.0"></script>
 </body>
 </html>

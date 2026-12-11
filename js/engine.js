@@ -1,7 +1,3 @@
-// ============================================================================
-// DUNGEON OF SWORD & MAGIC RPG - Core Gameplay, B1F-B6F, Sets, Skills & Combat
-// ============================================================================
-
 class GameEngine {
   constructor() {
     this.uidCounter = 1000;
@@ -86,7 +82,7 @@ class GameEngine {
       maxFloorReached: 1,
       x: 1,
       y: 1,
-      dir: 1, // 0=N, 1=E, 2=S, 3=W
+      dir: 1,
       gold: 250,
       ironman: !!(options && options.ironman),
       ironmanFailed: false,
@@ -126,7 +122,6 @@ class GameEngine {
       chest: null
     };
 
-    // Balanced 6-Hero Starter Party
     const p1 = this.createHero('อัลดริก (Aldric)', 'human', 'G', 'fighter', { str: 5, vit: 4, agi: 2, luk: 1 }, 'm', 'assets/portraits/fighter_m_1.png');
     const p2 = this.createHero('ธอร์การ์ (Thorgar)', 'dwarf', 'G', 'fighter', { str: 5, vit: 4, pie: 2, agi: 1 }, 'm', 'assets/portraits/fighter_m_2.png');
     const p3 = this.createHero('เร็นจิ (Renji)', 'human', 'N', 'samurai', { str: 6, int: 3, vit: 2, agi: 2 }, 'm', 'assets/portraits/samurai_m_1.png');
@@ -134,7 +129,6 @@ class GameEngine {
     const p5 = this.createHero('เซราฟิน่า (Seraphina)', 'gnome', 'G', 'priest', { pie: 5, vit: 4, agi: 2, int: 1 }, 'f', 'assets/portraits/priest_f_3.png');
     const p6 = this.createHero('เซเลส (Celes)', 'elf', 'G', 'mage', { int: 6, agi: 3, vit: 3, luk: 1 }, 'f', 'assets/portraits/mage_f_1.png');
 
-    // Starter Equipment
     this.giveHeroStarterGear(p1, ['long_sword', 'chain_mail', 'buckler']);
     this.giveHeroStarterGear(p2, ['short_sword', 'leather_armor', 'buckler']);
     this.giveHeroStarterGear(p3, ['short_sword', 'leather_armor']);
@@ -145,10 +139,8 @@ class GameEngine {
     this.state.party = [p1, p2, p3, p4, p5, p6];
     this.revealAround(1, 1, 1, 2);
 
-    // Reserve Guild Heroes (starts empty; players recruit or train advanced classes)
     this.state.roster = [];
 
-    // Starter Party Consumables
     ['potion_hp', 'potion_hp', 'potion_hp', 'antidote', 'torch_scroll', 'warp_scroll'].forEach(id => {
       this.addInventoryItem(id, true, { countCollect: false });
     });
@@ -316,7 +308,7 @@ class GameEngine {
       baseStats: stats,
       skillPoints: 1,
       subSkills: {},
-      status: 'OK', // OK, POISON, SLEEP, PARA, SILENCE, DEAD, ASHES
+      status: 'OK',
       equip: { weapon: null, armor: null, shield: null, relic: null },
       spells: [],
       mp: { mage: [0, 0, 0, 0], priest: [0, 0, 0, 0] },
@@ -334,7 +326,7 @@ class GameEngine {
   }
 
   expForNextLevel(level) {
-    // Balanced curve across B1F-B6F (Lv.1 -> Lv.15+ with Dual Class at Lv.8)
+
     return Math.floor(95 * level * level + 25 * level);
   }
 
@@ -560,7 +552,6 @@ class GameEngine {
       if (tmpl.regen) regen += tmpl.regen;
     }
 
-    // Equipment Set Bonuses (2-piece & 3-piece)
     const activeSets = this.getHeroActiveSets(hero);
     for (const st of activeSets) {
       for (const b of st.tiers) {
@@ -580,7 +571,6 @@ class GameEngine {
       }
     }
 
-    // Sub-Skills Passive Masteries
     const bladeR = this.getHeroSubSkillRank(hero, 'blade_mastery');
     if (bladeR > 0) {
       equipAtk += bladeR * 2;
@@ -603,7 +593,6 @@ class GameEngine {
     const breakerR = this.getHeroSubSkillRank(hero, 'part_breaker');
     if (breakerR > 0) partBreakBonus += breakerR * 12;
 
-    // Ninja natural unarmored AC mastery (Main or Dual Class)
     if ((hero.classId === 'ninja' || hero.subClassId === 'ninja') && !hero.equip.armor) {
       const ninLv = hero.classId === 'ninja' ? hero.level : Math.max(1, hero.level - 2);
       acBonus += 2 + Math.floor(ninLv * 0.8);
@@ -952,7 +941,7 @@ class GameEngine {
         if (cmp !== 0) return cmp;
         return rankA - rankB;
       }
-      // Default: 'type'
+
       if (rankA !== rankB) return rankA - rankB;
       if (priceB !== priceA) return priceB - priceA;
       return nameA.localeCompare(nameB, 'th');
@@ -1014,7 +1003,7 @@ class GameEngine {
         if (cmp !== 0) return cmp;
         return rankA - rankB;
       }
-      // Default: 'type'
+
       if (rankA !== rankB) return rankA - rankB;
       if (priceB !== priceA) return priceB - priceA;
       return nameA.localeCompare(nameB, 'th');
@@ -1247,9 +1236,6 @@ class GameEngine {
     return true;
   }
 
-  // ==========================================================================
-  // SIDE QUESTS & ACHIEVEMENTS ENGINE
-  // ==========================================================================
   recordGoldEarned(amt, fromSale = false) {
     if (!amt || amt <= 0) return;
     if (!this.state.stats) this.state.stats = this.createDefaultStats();
@@ -1669,9 +1655,6 @@ class GameEngine {
     return true;
   }
 
-  // ==========================================================================
-  // DUNGEON EXPLORATION
-  // ==========================================================================
   findOpenDirAt(floorId, x, y, preferredDir = 2, stObj = this.state) {
     const floorObj = window.GAME_DATA?.floors?.[floorId];
     if (!floorObj || !floorObj.grid) return preferredDir;
@@ -2153,19 +2136,15 @@ class GameEngine {
       if (this.state.lightSteps === 0) this.log('🕯️ แสงตะเกียงเวทมนตร์ดับลงแล้ว', 'log-sys');
     }
 
-    // Abyssal Miasma accumulation per step
     const floorMiasmaBase = [0, 0.22, 0.32, 0.44, 0.58, 0.76, 0.92][fId] || 0.3;
     const mistExtra = ch === 'K' ? (this.state.lightSteps > 0 ? 0.55 : 1.55) : 0;
     const torchMiasmaMult = this.state.torchMode === 'blazing' ? 0.78 : (this.state.torchMode === 'stealth' ? 1.15 : 1.0);
     this.addCorruption((floorMiasmaBase + mistExtra) * torchMiasmaMult, true);
 
-    // Tick Boss Rematch Cooldowns per dungeon step
     this.tickBossRematchCooldowns();
 
-    // Check Heroic Echo Recovery at current tile
     this.checkCorpseRecoveryAt(fId, nx, ny);
 
-    // Poison & Regen per step
     for (const h of this.state.party) {
       if (!this.isAlive(h)) continue;
       const eff = this.getEffStats(h);
@@ -2356,12 +2335,10 @@ class GameEngine {
       }
     }
 
-    // Side Quest Exploration Spot Check
     if (this.checkActiveQuestSpotAt(fId, x, y)) {
       return;
     }
 
-    // Random Encounter Roll (with post-event grace steps & Torchlight Stance modifier)
     this.state.stepsSinceCombat = (this.state.stepsSinceCombat || 0) + 1;
     if ((ch === '.' || ch === 'K') && this.state.stepsSinceCombat >= 4) {
       const torchProf = this.getTorchProfile();
@@ -2632,9 +2609,6 @@ class GameEngine {
     return { sealed: !defeated, isPostGame: false, nextFloor, bossName, bossEventId: bossEv.id };
   }
 
-  // ==========================================================================
-  // PHASE-BASED TACTICAL COMBAT ENGINE
-  // ==========================================================================
   startCombat(groupSpecs, opts = {}) {
     this.clearDungeonBanner();
     const rematchLv = opts.isShadowRematch ? Math.max(1, Math.min(this.getBossRematchMaxLevel(), Number(opts.rematchLevel) || 1)) : 0;
@@ -2831,7 +2805,6 @@ class GameEngine {
     c.resolving = true;
     this.notify();
 
-    // Set parry flags immediately at start of round
     for (const cmd of c.cmdQueue) {
       if (cmd.type === 'parry') {
         const h = this.state.party[cmd.slot];
@@ -2839,7 +2812,6 @@ class GameEngine {
       }
     }
 
-    // Build initiative actors
     const actors = [];
     for (const cmd of c.cmdQueue) {
       const h = this.state.party[cmd.slot];
@@ -2878,7 +2850,6 @@ class GameEngine {
       await this.sleep(210);
     }
 
-    // End of round poison & sleep recovery & cooldown tick
     for (const h of this.state.party) {
       h.parrying = false;
       if (h.skillCd > 0) h.skillCd -= 1;
@@ -2895,7 +2866,6 @@ class GameEngine {
       }
     }
 
-    // Monster sleep recovery
     c.groups.forEach(g => g.units.forEach(u => {
       if (u.hp > 0 && u.status === 'SLEEP' && Math.random() < 0.28) u.status = 'OK';
     }));
@@ -2909,7 +2879,6 @@ class GameEngine {
       return;
     }
 
-    // Next round setup
     c.cmdQueue = [];
     c.activeSlot = this.findNextCommandableSlot(0);
     c.resolving = false;
@@ -3610,7 +3579,6 @@ class GameEngine {
     const specMult = partBroken ? (g.part.weakenSpecial || 0.55) : 1.0;
     const specChanceMult = partBroken ? 0.65 : 1.0;
 
-    // Special Ability Check
     if (tmpl.special && Math.random() < ((tmpl.special.chance || 0.25) * specChanceMult)) {
       const sp = tmpl.special;
       const effPower = Math.max(5, Math.round((sp.power || 14) * specMult));
@@ -3672,7 +3640,6 @@ class GameEngine {
       }
     }
 
-    // Standard Melee / Back-shot
     let pool = livingFront.length > 0 ? livingFront : livingAll;
     if (tmpl.special?.type === 'back_shot' && Math.random() < 0.35) pool = livingAll;
     const target = pool[this.rand(0, pool.length - 1)];
@@ -3865,7 +3832,7 @@ class GameEngine {
         if (!itemTmpl) return false;
         let added = this.addInventoryItem(itemId, true, { countCollect: true });
         if (!added) {
-          // Force-deliver milestone rare reward even if bag is full so players never lose Lv.5/Lv.10 rare drops
+
           const forcedEntry = { uid: this.nextUid(), id: itemId, identified: true };
           this.state.inventory.push(forcedEntry);
           this.recordDiscoveredItem(itemId);
@@ -3997,9 +3964,6 @@ class GameEngine {
     this.returnToTown('⛪ หัวหน้าปาร์ตี้ฟื้นคืนสติที่วิหารแสงดารา จงชุบชีวิตสหายและกลับไปกู้คืนดวงจิตผู้กล้า!');
   }
 
-  // ==========================================================================
-  // TREASURE CHEST TRAP DISARM MINIGAME (3 DIFFICULTY TIERS)
-  // ==========================================================================
   spawnChest(tier = 1, opts = {}) {
     const traps = window.GAME_DATA.traps || [];
     const clampedTier = Math.min(6, Math.max(1, tier));
@@ -4182,9 +4146,6 @@ class GameEngine {
     }
   }
 
-  // ==========================================================================
-  // ITEMS, EQUIPMENT, TOWN SERVICES & CHARACTER PROGRESSION
-  // ==========================================================================
   useConsumableItem(uid, targetAllyIdx = 0, actorName = '') {
     const idx = this.state.inventory.findIndex(i => i.uid === uid);
     if (idx === -1) return false;
@@ -4314,8 +4275,6 @@ class GameEngine {
       autoUnequippedShield = hero.equip.shield;
     }
 
-    // อนุญาตให้สลับอุปกรณ์ได้แม้กระเป๋าเต็ม (1-ต่อ-1 -> netSlotDelta <= 0)
-    // แต่หากต้องถอดอุปกรณ์เดิมมากกว่า 1 ชิ้นและเกินความจุกระเป๋า ให้แจ้งเตือนด้วย Popup
     const netSlotDelta = unequippedList.length - 1;
     const maxSlots = this.getMaxBagSlots();
     const curBagCount = this.getBagCount();
@@ -4406,7 +4365,7 @@ class GameEngine {
           h.mp.priest[t] = h.maxMp.priest[t];
         }
       }
-      // Paid Inn Rest: Level-Up Progression & Bishop Mystic Identify Recharge
+
       if (tierIdx > 0) {
         while (h.exp >= this.expForNextLevel(h.level)) {
           h.level += 1;
@@ -4696,9 +4655,6 @@ class GameEngine {
     return true;
   }
 
-  // ==========================================================================
-  // MULTI-SLOT SAVE MANAGER (AUTO-SAVE + 3 MANUAL SLOTS + LEGACY MIGRATION)
-  // ==========================================================================
   sanitizeStateSnapshot(rawState) {
     const st = JSON.parse(JSON.stringify(rawState || {}));
     st.floor = Math.max(1, Math.min(6, st.floor || 1));
@@ -4774,7 +4730,6 @@ class GameEngine {
       });
     });
 
-    // Backfill Compendium (discoveredItems & seenMonsters) for legacy saves
     (st.inventory || []).forEach(it => {
       if (it && it.id && it.identified) this.recordDiscoveredItem(it.id, st);
     });
@@ -4823,7 +4778,6 @@ class GameEngine {
       st.chest = null;
     }
 
-    // Ensure legacy save coordinates never land inside solid walls on expanded grids
     const fObj = window.GAME_DATA?.floors?.[st.floor];
     if (fObj && Array.isArray(fObj.grid)) {
       const gh = fObj.grid.length;
@@ -4958,7 +4912,6 @@ class GameEngine {
       const payload = this.buildSavePayload(slotType, reason);
       localStorage.setItem(slotKey, JSON.stringify(payload));
 
-      // Sync Auto-Save & Last-Used pointer as well
       const autoPayload = { ...payload, meta: { ...payload.meta, slotType: 'auto' } };
       const autoStr = JSON.stringify(autoPayload);
       localStorage.setItem(this.SAVE_KEY_AUTO, autoStr);
