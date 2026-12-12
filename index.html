@@ -82,15 +82,15 @@
         <h1 class="title-main-heading title-font">DUNGEON OF SWORD &amp; MAGIC</h1>
         <div class="title-sub-banner">
           <span class="ornament-line"></span>
-          <span class="title-thai-sub">ปราการดาบและมนตรา • v1.1</span>
+          <span class="title-thai-sub">ปราการดาบและมนตรา • v1.1.1</span>
+		  <span class="title-thai-sub">- by PN Gaming Scope (PNGS)</span>
           <span class="ornament-line"></span>
         </div>
       </div>
 
       <button type="button" id="title-press-prompt" class="title-press-prompt">
         <span class="tpp-flare">✦</span>
-        <span class="tpp-main">คลิกหน้าจอ หรือกดปุ่มใดก็ได้เพื่อเข้าสู่เมนูหลัก</span>
-        <span class="tpp-sub title-font">CLICK ANYWHERE OR PRESS ANY KEY TO START</span>
+        <span class="tpp-main">คลิกหน้าจอ หรือกดปุ่มใดก็ได้เพื่อเริ่มเกม</span>
       </button>
 
       <div id="title-menu-wrap" class="title-menu-wrap">
@@ -284,7 +284,10 @@
     <div class="modal-window" role="dialog" aria-modal="true">
       <div class="modal-header">
         <h3 class="title-font" id="modal-title">หน้าต่างข้อมูล</h3>
-        <button class="btn" id="modal-close-btn" style="padding:3px 10px;">✕ ปิด [ESC]</button>
+        <div class="modal-header-right">
+          <div class="gold-badge modal-gold-badge" id="modal-gold-display" style="display:none;" title="จำนวนเงินคงเหลือของปาร์ตี้">💰 0 G</div>
+          <button class="btn" id="modal-close-btn" style="padding:3px 10px;">✕ ปิด [ESC]</button>
+        </div>
       </div>
       <div class="modal-body" id="modal-body"></div>
     </div>

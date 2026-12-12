@@ -695,9 +695,14 @@ class GameUI {
         locEl.textContent = `🕯️ ${f.name}`;
       }
     }
+    const goldText = `💰 ${state.gold.toLocaleString()} G`;
     const goldEl = document.getElementById('gold-display');
     if (goldEl) {
-      goldEl.textContent = `💰 ${state.gold.toLocaleString()} G`;
+      goldEl.textContent = goldText;
+    }
+    const modalGoldEl = document.getElementById('modal-gold-display');
+    if (modalGoldEl) {
+      modalGoldEl.textContent = goldText;
     }
 
     const badgeSlot = document.getElementById('council-badge-slot');
@@ -1635,8 +1640,16 @@ class GameUI {
     box.scrollTop = box.scrollHeight;
   }
 
-  showModal(title, bodyHtml, onBind = null, refreshFn = null) {
+  showModal(title, bodyHtml, onBind = null, refreshFn = null, options = {}) {
     document.getElementById('modal-title').innerHTML = title;
+    const modalGoldEl = document.getElementById('modal-gold-display');
+    if (modalGoldEl) {
+      const showGold = !!options?.showGold;
+      modalGoldEl.style.display = showGold ? 'inline-flex' : 'none';
+      if (showGold && this.engine?.state) {
+        modalGoldEl.textContent = `💰 ${this.engine.state.gold.toLocaleString()} G`;
+      }
+    }
     const body = document.getElementById('modal-body');
     body.innerHTML = bodyHtml;
     document.getElementById('modal-backdrop').classList.add('active');
@@ -1646,6 +1659,8 @@ class GameUI {
 
   closeModal() {
     this.activeModalRefresh = null;
+    const modalGoldEl = document.getElementById('modal-gold-display');
+    if (modalGoldEl) modalGoldEl.style.display = 'none';
     document.getElementById('modal-backdrop').classList.remove('active');
     this.closeAllyPicker();
   }
@@ -2561,7 +2576,7 @@ class GameUI {
             this.engine.dropInventoryItem(uid);
           };
         });
-      }, render);
+      }, render, { showGold: true });
     };
     render();
   }
@@ -3526,7 +3541,7 @@ class GameUI {
           this.engine.saveGame(true);
           this.engine.notify();
         });
-      }, render);
+      }, render, { showGold: true });
     };
     render();
   }
@@ -3576,7 +3591,7 @@ class GameUI {
         body.querySelectorAll('[data-inn-tier]').forEach(b => {
           b.onclick = () => this.engine.restAtInn(parseInt(b.getAttribute('data-inn-tier'), 10));
         });
-      }, render);
+      }, render, { showGold: true });
     };
     render();
   }
@@ -3639,7 +3654,7 @@ class GameUI {
             this.engine.templeService(parseInt(idxStr, 10), type);
           };
         });
-      }, render);
+      }, render, { showGold: true });
     };
     render();
   }
@@ -3855,7 +3870,7 @@ class GameUI {
             this.engine.craftForgeRecipe(b.getAttribute('data-forge-id'));
           };
         });
-      }, render);
+      }, render, { showGold: true });
     };
     render();
   }
