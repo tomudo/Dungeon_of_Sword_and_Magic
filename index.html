@@ -331,5 +331,22 @@
   <script src="js/renderer.js?v=1.1.8"></script>
   <script src="js/engine.js?v=1.1.10"></script>
   <script src="js/ui.js?v=1.1.18"></script>
+
+
+
+    <!-- Analytics Tracking -->
+    <script data-goatcounter="https://udosat.goatcounter.com/count"
+        async src="/js/count.js"></script>
+    <script>
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count();
+        window.goatcounter.bind_events();
+      }
+    }, 2000);
+  });
+</script>
+
 </body>
 </html>
